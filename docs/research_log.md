@@ -1409,6 +1409,22 @@ The logged Hao results were produced by the original script, kept outside the re
 
 Run from newly downloaded data, the repo version reproduced every saved prediction for all four models (day 0, all time points and rescaled day 0), and all 30 result CSV files were byte-identical to the originals. The gene alias table and score tables are tracked in `external_validation/`.
 
+## Model Comparison on the PBMC3K Test Cells (2026-12-23)
+
+**Chosen after seeing the results.** This comparison was not planned. It was added after the PBMC3K and Hao scores were known, to check whether Logistic Regression's lead on the 527 test cells was larger than chance would explain.
+
+Method: two-sided exact McNemar test on the saved eight-class models, comparing Logistic Regression with each other model cell by cell (`scripts/compare_models_pbmc3k.py`). Nothing was refitted, and all four models reproduced their nb05 scores first.
+
+| Logistic Regression (513 correct) vs | Only Logistic Regression right | Only the other model right | Exact p |
+|---|---:|---:|---:|
+| Random Forest (508 correct) | 12 | 7 | 0.3593 |
+| XGBoost (508 correct) | 12 | 7 | 0.3593 |
+| PyTorch NN (503 correct) | 16 | 6 | 0.0525 |
+
+None of the differences is significant at 0.05, so Logistic Regression had the highest score on PBMC3K but was not clearly better than the other models. This does not show that the models are equally good: only 19 to 22 cells separate each pair, so the test can only detect large differences.
+
+Limits: the p-values are not corrected for making three comparisons. The test compares accuracy, not macro F1. It covers one train/test split of one donor, and the labels are derived.
+
 ## Notes for the Final Paper
 
 The preprocessing methodology should be justified using both:

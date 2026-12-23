@@ -123,6 +123,7 @@ pip install -r requirements-lock.txt
 
 # 3. PBMC3K: download the data, run all notebooks, build the models (5 min)
 ./reproduce.sh
+python scripts/compare_models_pbmc3k.py        # optional: McNemar tests on the test cells
 
 # 4. External validation on Hao 2021 (needs the models from step 3)
 python scripts/download_hao.py                 # 1.2 GB download (48 s)
