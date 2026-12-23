@@ -36,7 +36,8 @@ def test_annotated_checkpoint_matches_qc(raw_adata, annotated_adata):
     adata_qc = run_qc(raw_adata)
     assert annotated_adata.n_obs == QC_CELLS
     assert list(annotated_adata.obs_names) == list(adata_qc.obs_names)
-    # adata.raw holds the full post-QC gene set; X holds the HVGs used as ML features
+    # adata.raw holds the full post-QC gene set; X holds the all-cell HVGs from 03_preprocessing
+    # (05_machine_learning selects its own 2,000 features from the training cells)
     assert annotated_adata.raw.n_vars == QC_GENES
     assert annotated_adata.n_vars == N_HVG
     assert annotated_adata.var["highly_variable"].sum() == N_HVG
@@ -46,9 +47,11 @@ def test_annotated_checkpoint_class_counts(annotated_adata):
     counts = annotated_adata.obs["cell_type"].astype(str).value_counts().to_dict()
     assert counts == {
         "CD4 T cells": 1175,
-        "CD14 Monocytes": 639,
-        "NK cells": 425,
+        "CD14 Monocytes": 464,
         "B cells": 342,
+        "CD8 T cells": 271,
+        "CD16 Monocytes": 175,
+        "NK cells": 154,
         "Dendritic cells": 43,
         "Platelets": 9,
     }

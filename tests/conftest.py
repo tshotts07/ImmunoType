@@ -36,26 +36,28 @@ def annotated_adata():
 
 @pytest.fixture(scope="session")
 def split(annotated_adata):
-    """The train/test split exactly as built in 05_machine_learning.ipynb."""
+    """The train/test split and training-only gene selection exactly as built in 05_machine_learning.ipynb."""
     adata = annotated_adata
-    hvg_mask = adata.raw.var_names.isin(
-        adata.var_names[adata.var["highly_variable"]]
-    )
-    X_hvg = adata.raw.X[:, hvg_mask]
-    if sparse.issparse(X_hvg):
-        X_hvg = X_hvg.toarray()
+    X = adata.raw.X
+    if sparse.issparse(X):
+        X = X.toarray()
     y = adata.obs["cell_type"].astype(str).to_numpy()
 
     indices = np.arange(adata.n_obs)
-    X_train, X_test, y_train, y_test, idx_train, idx_test = train_test_split(
-        X_hvg, y, indices,
+    idx_train, idx_test, y_train, y_test = train_test_split(
+        indices, y,
         test_size=0.20,
         random_state=42,
         stratify=y,
     )
+
+    adata_train = adata.raw.to_adata()[idx_train].copy()
+    sc.pp.highly_variable_genes(adata_train, n_top_genes=2000, flavor="seurat", subset=False)
+    hvg_mask = adata_train.var["highly_variable"].to_numpy()
+
     return {
-        "X_train": X_train,
-        "X_test": X_test,
+        "X_train": X[idx_train][:, hvg_mask],
+        "X_test": X[idx_test][:, hvg_mask],
         "y_train": y_train,
         "y_test": y_test,
         "idx_train": idx_train,

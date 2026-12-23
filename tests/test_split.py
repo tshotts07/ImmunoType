@@ -1,4 +1,4 @@
-"""The train/test split is stratified with the expected sizes (05_machine_learning.ipynb cell 5)."""
+"""The train/test split is stratified with the expected sizes (05_machine_learning.ipynb cells 4 and 5)."""
 
 import numpy as np
 import pandas as pd
@@ -7,20 +7,24 @@ from conftest import MODELS_DIR, require
 
 N_TRAIN, N_TEST = 2106, 527
 
-# Per-class counts printed by 05_machine_learning.ipynb cell 5
+# Per-class counts printed by 05_machine_learning.ipynb cell 4
 TRAIN_COUNTS = {
     "CD4 T cells": 940,
-    "CD14 Monocytes": 511,
-    "NK cells": 340,
+    "CD14 Monocytes": 371,
     "B cells": 274,
+    "CD8 T cells": 217,
+    "CD16 Monocytes": 140,
+    "NK cells": 123,
     "Dendritic cells": 34,
     "Platelets": 7,
 }
 TEST_COUNTS = {
     "CD4 T cells": 235,
-    "CD14 Monocytes": 128,
-    "NK cells": 85,
+    "CD14 Monocytes": 93,
     "B cells": 68,
+    "CD8 T cells": 54,
+    "CD16 Monocytes": 35,
+    "NK cells": 31,
     "Dendritic cells": 9,
     "Platelets": 2,
 }
