@@ -1094,6 +1094,82 @@ CD3D, CD8A, CD8B, CD14 and MS4A7 are not among the 2,000 training-selected genes
 - The same trained models were used throughout. The stability tests vary the ranking and the explained sample, not the models or the training data.
 - Dendritic cells (5 cells in the sample, 9 in the test set) and Platelets (1 and 2) are descriptive only.
 
+## External Validation Plan: Hao 2021 PBMC (2026-12-23)
+
+This plan was fixed before any expression data was downloaded and before any prediction was made. Only the 3' cell metadata had been inspected.
+
+### Dataset
+
+GSE164378 (Hao et al. 2021), 3' data: 161,764 cells, 8 donors (P1 to P8), time points 0, 2 and 7 as coded in the metadata. Day 0 has 53,364 cells, of which 50,832 have a mapped label. Metadata file: `GSE164378_sc.meta.data_3P.csv.gz`, SHA-256 `eaf9acf53cf24c86ebf6228ebef4f0bf682c5ea8c7018a3aa42a386a28f232ab`. Expression will come from GSM5008737 (RNA_3P matrix, barcodes, features).
+
+Unknown at the time of writing: the gene ID type and annotation version, whether the matrix holds raw integer counts, and whether its barcodes match the metadata. These are checked before any prediction. If the matrix is not raw counts or the barcodes do not match, work stops.
+
+### Label Map (`celltype.l2`)
+
+| Hao labels | Our class | Day 0 | All |
+|---|---|---:|---:|
+| B naive, B intermediate, B memory | B cells | 4,044 | 13,434 |
+| CD4 Naive, CD4 TCM, CD4 TEM, CD4 CTL, CD4 Proliferating, Treg | CD4 T cells | 12,335 | 41,001 |
+| CD8 Naive, CD8 TCM, CD8 TEM, CD8 Proliferating | CD8 T cells | 8,122 | 25,469 |
+| NK, NK Proliferating, NK_CD56bright | NK cells | 5,794 | 18,664 |
+| CD14 Mono | CD14 Monocytes | 16,631 | 42,690 |
+| CD16 Mono | CD16 Monocytes | 2,085 | 6,320 |
+| cDC1, cDC2, pDC, ASDC | Dendritic cells | 1,225 | 3,589 |
+| Platelet | Platelets | 596 | 2,293 |
+
+Not scored: MAIT, gdT, dnT, ILC, HSPC, Plasmablast, Eryth, Doublet (2,532 cells at day 0, 8,304 in total). What each model calls them is reported.
+
+### Tests
+
+- Main: day 0, mapped labels only (50,832 cells).
+- Secondary: all time points, mapped labels only (153,460 cells). This includes the day 0 cells, so it is not an independent test.
+
+### Models
+
+The four saved eight-class models: tuned Logistic Regression, Random Forest, XGBoost and the PyTorch NN. No refitting, tuning or threshold changes. All four are reported, whatever the results.
+
+### Preprocessing
+
+1. Use all published cells, with no further QC filtering.
+2. Resolve renamed genes using a documented alias table (our symbol, Hao symbol, Ensembl ID, source). Ensembl IDs, stored in our data as `gene_ids`, are used for matching where possible. Only one-to-one matches are accepted; ambiguous genes count as missing. The table is fixed before any prediction.
+3. Keep only genes shared with our 13,692 (after alias resolution).
+4. Normalize each cell to 10,000 counts over those shared genes, then log1p, as in `03_preprocessing.ipynb`.
+5. Select the 2,000 model genes in the order of `models/gene_names.pkl`. Fill any still missing with their training mean (log1p scale). Report how many are missing, and list them.
+6. Logistic Regression and the NN use the training scaler, without clipping. Random Forest and XGBoost use unscaled log1p values, as in training. The training scaler is the one inside `models/logreg_tuned_pipeline.pkl`; it reproduces `models/X_train_scaled.npy` to within 4.4e-06. The pipeline applies it itself, so Logistic Regression must be given unscaled values.
+
+### Metrics
+
+- Main metric: macro F1 over the eight classes.
+- Also: accuracy; precision, recall and F1 per class; the confusion matrix; and all scores per donor (P1 to P8). All are given for all four models.
+- Undefined precision or F1 counts as 0.
+- Unscored cells are left out of precision, so precision may be higher than it would be on a full PBMC sample.
+
+### Subtypes Reported Separately
+
+CD8 Naive (3,267 at day 0, 40.2% of CD8 T cells), CD4 CTL (678, 5.5% of CD4 T cells) and pDC (279, 22.8% of Dendritic cells). For each: recall and the full distribution of predicted classes.
+
+### Secondary Analysis: Rescaling with Hao's Own Mean and SD
+
+Each gene is standardized with Hao's mean and SD instead of the training values. These are computed without labels, on all day 0 cells including unscored ones, and applied to the day 0 test.
+
+For Random Forest and XGBoost, the standardized values are converted back with the training mean and SD, because these models take unscaled input. Missing or zero-variance genes are set to the training mean.
+
+This uses the test data's own distribution, so it is an adaptation analysis and does not replace the main result.
+
+### Predictions
+
+1. Many CD8 Naive cells will be called CD4 T cells. Our CD8 T class came from a cytotoxic, CD3D-high part of the NK cluster, and some naive CD8 T cells probably remain in our CD4 T class. CD8A and CD8B are not among the 2,000 genes. Counted as supported for a model if CD4 T cells is its most common call for day 0 CD8 Naive cells.
+2. Scores will be lower than on PBMC3K. Counted as supported for a model if its day 0 macro F1 is below its held-out PBMC3K value: Logistic Regression 0.9646, NN 0.9411, XGBoost 0.8970, Random Forest 0.8800.
+3. Platelets may score poorly, because the models trained on 7 Platelet cells. No pass/fail criterion; reported descriptively.
+
+### Limits
+
+- Hao's labels come from RNA and surface protein together. They are not based on our clustering, but are not independent of RNA.
+- Donors P1 to P4 are all Batch 1 and P5 to P8 all Batch 2, so donor and batch differences cannot be fully separated.
+- Class proportions differ from PBMC3K, which affects accuracy and precision.
+
+Any later change to this plan will be logged with its date and reason, and whether results had been seen.
+
 ## Notes for the Final Paper
 
 The preprocessing methodology should be justified using both:
