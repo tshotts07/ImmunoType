@@ -1462,6 +1462,29 @@ The log was checked against the data, code and saved results. No result number w
 
 The `eight-class-labels` branch was cloned from the local repo into a new folder, with a new environment built from `requirements-lock.txt`, on the original Mac (M3 Max, 48 GB memory). `reproduce.sh` took 303 seconds. All nine files in `models/` were byte-identical to the originals, every PBMC3K and Hao score matched, and no Hao prediction changed for any model. All 20 tests passed after the Hao steps. This was before `compare_models_pbmc3k.py`, the CD8 subtype table and `make_report_figures.py` were added. Other computers were not tested.
 
+## SHAP Background Check for the Consistent Genes (2026-12-23)
+
+**Chosen after seeing the results.** This check was not planned. It was added after the consistent genes and the two stability variants above were known.
+
+The NN's SHAP values depend on the 100 background training cells they are compared against, and the earlier checks always drew those with seed 42. Here the NN SHAP ranking was repeated for the three 300-cell samples (seeds 42, 1 and 2), each with five backgrounds (seeds 42, 0, 1, 2 and 7), which gives 15 runs. Three of the 15 are the seed-42 backgrounds already used above. The saved NN and the rule were unchanged.
+
+- Every consistent gene stayed in the NN top 10 in 13 of 15 runs.
+- HLA-DQA1 for B cells fell out in the other two: rank 11 (sample 2, background 2) and rank 13 (sample 2, background 7). It would not count as consistent in those runs.
+- Every consistent gene kept its + direction in all 15 runs.
+
+Limits: only the NN's background was varied, not the tree models' SHAP settings. Only the genes already called consistent were checked, so genes that might newly qualify were not looked for. The models were not retrained. It was run with a temporary script that is not in the repo.
+
+With the own-cell ranking result above (HLA-DRA drops out), two of the six consistent B cell genes depend on the SHAP settings. The published gene table is unchanged, because the rule was fixed in advance.
+
+## Why 0.0001 and 0.001 Were Added to the C Grid (2026-12-23)
+
+Added later, because "Eight-Class Retraining Results" says these values were added but not why. The six-class search had picked the smallest value in its grid, C=0.01 (grid 0.01, 0.1, 1, 10, 100), so two smaller values were added. This was decided before any eight-class model was trained, but after the six-class test scores had been seen.
+
+## Saved-Model Tests and a Notebook 01 Comment (2026-12-23)
+
+- `tests/test_saved_models.py` adds 6 tests: the saved Random Forest, XGBoost and PyTorch NN reproduce their PBMC3K test scores, and the McNemar counts and exact p-values against each of them match the logged ones. There are now 26 tests, up from 20.
+- In `01_dataset_exploration.ipynb`, a code comment said 32728 genes. It now says 32738, which is what the output has always shown. The notebook was not re-run and its outputs did not change.
+
 ## Notes for the Final Paper
 
 The preprocessing methodology should be justified using both:

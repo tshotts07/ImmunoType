@@ -10,7 +10,7 @@ Most cell types carried over well. CD8 T cells did not: every model missed at le
 
 ## Data and labels
 
-PBMC3K is a public [10x Genomics dataset](https://www.10xgenomics.com/datasets/3-k-pbm-cs-from-a-healthy-donor-1-standard-1-1-0) of 2,700 blood immune cells from one healthy donor. I chose it because it is raw, has the full set of genes and comes without cell labels, so I could build every step myself. PBMC68K Reduced, the other dataset I looked at, was already processed and labeled, with only 700 cells and 765 genes.
+PBMC3K is a public [10x Genomics dataset](https://www.10xgenomics.com/datasets/3-k-pbm-cs-from-a-healthy-donor-1-standard-1-1-0) of 2,700 blood immune cells from one healthy donor. I first chose it to build the preprocessing, because it is raw, has the full set of genes and comes without cell labels, so I could build every step myself. I had planned to train the models on PBMC68K Reduced, the other dataset I looked at. In the end I used PBMC3K for both, because PBMC68K Reduced was already processed and labeled, with only 700 cells and 765 genes.
 
 ### Quality control
 
@@ -25,7 +25,7 @@ Leiden clustering gave six groups. I compared each group’s top genes with know
 Later, the models’ top genes for CD4 T cells included cell-killing genes such as NKG7, which made me question the labels. I re-clustered the NK, CD4 T and monocyte groups separately. The problem turned out not to be in the CD4 T group, which had no stable CD8 subgroup. It was in the other two:
 
 - **NK group:** 271 of its 425 cells were better described as CD8 T cells.
-- **CD14 group:** 175 of its 639 cells were CD16 monocytes, which explains its mixed score.
+- **CD14 group:** 175 of its 639 cells were CD16 monocytes, which probably explains its mixed score.
 
 I split the NK group using CD3D, a T cell marker, and the CD14 group using FCGR3A, a CD16 marker. Clustering varies with the random seed, so I repeated it with 10 seeds. A cell was relabeled only if it fell in the marker-high group in at least 6 of them. Two seeds split the NK group differently, so relying on one could have changed the CD8 T class by about 100 cells. I fixed this rule before training any eight-class model.
 
@@ -79,7 +79,7 @@ Of Logistic Regression’s 14 mistakes, 11 were between closely related cell typ
 
 ## Which genes drive the predictions
 
-For each cell type, I took the top 10 genes from four methods: the Logistic Regression coefficients, and SHAP for Random Forest, XGBoost and the neural network. SHAP measures how much each gene pushed a prediction up or down. I called a gene consistent only if it passed two checks:
+For each cell type, I took the top 10 genes from four methods: the Logistic Regression coefficients, and SHAP for Random Forest, XGBoost and the neural network. SHAP measures how much each gene pushed a prediction up or down, and I ran it on a sample of 300 training cells. I called a gene consistent only if it passed two checks:
 
 1. It was in the top 10 for all four methods.
 2. Higher expression pushed towards that cell type in all four.
@@ -99,11 +99,13 @@ I set this rule before seeing the eight-class gene results, but I did not test o
 
 Many of these are known markers, such as MS4A1 and CD79A for B cells and GNLY, GZMB and PRF1 for NK cells. CD4 T cells had none, because the SHAP methods recognized them mainly by what they lack.
 
-Checking direction mattered. NKG7 ranked high for CD4 T cells only because *not* expressing it points to CD4. That was the signal that first made me question my labels. I had read it as a hidden group of cell-killing cells among the CD4 T cells, and that reading was wrong.
+Checking direction mattered. NKG7 ranked high for CD4 T cells only because *not* expressing it points to CD4. That was the signal that first made me question my labels. I had read it as a hidden group of cell-killing cells among the CD4 T cells, but later checks didn’t support that reading.
 
 Using four methods mattered too, because one model’s list can reflect how that model works. FTL was Random Forest’s top gene for CD14 monocytes but was not in the neural network’s top 10.
 
-Every consistent gene held up when I repeated the analysis on two other samples of 300 cells. There are still limits:
+Every consistent gene held up when I repeated the analysis on two other samples of 300 cells. Two B cell genes were less stable in other checks. HLA-DRA dropped out when I ranked the SHAP genes using only each type’s own cells. HLA-DQA1 dropped out in 2 of 15 runs with different sets of background cells, which SHAP compares against for the neural network. I chose that last check after seeing the results.
+
+There are still limits:
 
 - The four methods learned from the same cells and labels, so agreement doesn’t prove the biology.
 - The repeat samples used the same trained models, so they don’t show that retrained models would pick the same genes.
@@ -126,7 +128,7 @@ The real test was whether the models work on people they have never seen. [Hao e
 
 *Macro F1 on the 527 PBMC3K test cells and the 50,832 Hao day 0 cells. The scale does not start at zero.*
 
-Accuracy on Hao was 85.6% for Random Forest, 84.7% for XGBoost, 83.7% for the neural network and 83.0% for Logistic Regression. If I had tested only on PBMC3K and picked the winner, I would have chosen the model that came last here. Random Forest’s small drop is partly misleading: its PBMC3K score was already held down by 11 rare test cells, and its accuracy fell by almost 11 points.
+Accuracy on Hao was 85.6% for Random Forest, 84.7% for XGBoost, 83.7% for the neural network and 83.0% for Logistic Regression. XGBoost and the neural network were nearly tied on macro F1, only 0.0005 apart. If I had tested only on PBMC3K and picked the winner, I would have chosen the model that came last here. Random Forest’s small drop is partly misleading: its PBMC3K score was already held down by 11 rare test cells, and its accuracy fell by almost 11 points.
 
 ### Most cell types carried over, but CD8 T cells did not
 
@@ -144,7 +146,7 @@ CD8 T cells were where it broke down. Logistic Regression found only 2,113 of 8,
 | Central memory | 910 | 20 | 889 | 1 |
 | Effector memory | 3,928 | 2,084 | 540 | 1,304 |
 
-I had predicted that naive cells would be called CD4 T, and they almost all were, by every model. But they explain only about half of the misses. Without them, Logistic Regression still found just 43% of the CD8 T cells. Random Forest did better, at 66%, but it also missed almost every naive and central memory cell.
+I had predicted that naive cells would be called CD4 T, and they almost all were, by every model. But they were only about half of Logistic Regression’s misses, compared with 64% for XGBoost and 67% for Random Forest. Without them, Logistic Regression still found just 43% of the CD8 T cells. Random Forest did better, at 66%, but it also missed almost every naive and central memory cell.
 
 My best explanation is that my CD8 class was too narrow. It came from cell-killing T cells in my old NK group, so the models learned “cell-killing T cell” and not “CD8 T cell”. The reverse error fits this: Logistic Regression called 560 of 678 cell-killing CD4 T cells CD8. CD8A, CD8B and CD3D were also missing from my 2,000 genes. I have not tested this explanation by retraining.
 
@@ -152,7 +154,7 @@ Mix-ups among CD4 T, CD8 T and NK cells made up 81% to 93% of each model’s err
 
 ### What this test can’t show
 
-I can’t say exactly what caused the drop, because the donors, technology and labels all changed at once. The control suggests the missing genes were not a major cause. Hao’s labels are also not fully independent, because they partly use RNA. I did not score the 2,532 day 0 cells whose types didn’t match any of my eight.
+I can’t say exactly what caused the drop, because the donors, technology and labels all changed at once. The control suggests the missing genes were not a major cause, but it had only 2 Platelets, and I didn’t measure the effect of the missing genes on Hao. Hao’s labels are also not fully independent, because they partly use RNA. I did not score the 2,532 day 0 cells whose types didn’t match any of my eight.
 
 If I had to pick one model for new data, I would pick Random Forest, which had the highest macro F1 for all eight donors. But Hao is only one outside dataset, so I wouldn’t call that settled.
 

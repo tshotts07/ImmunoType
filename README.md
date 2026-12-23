@@ -34,7 +34,7 @@ PBMC3K nb05 c30 [26], c38 [34]; Hao, Log Hao Results. Details are in
 - **Reproducible:** a fresh clone on the original Mac reproduced every
   model, score and prediction exactly. Other computers are not tested.
   See [Reproduce](#reproduce).
-- **Tests:** all 20 passed on 2026-12-23.
+- **Tests:** all 26 passed on 2026-12-23.
 
 Citations such as "nb05 c30 [26]" give the notebook number, the 0-based
 cell index, and the execution count in brackets. "Log" means a dated
@@ -152,8 +152,8 @@ Notes:
   violin plot in notebook 03, which can look slightly different each
   time.
 - **Success looks like this:** step 4 prints "Control (a) reproduces
-  nb05", "All 29 tables match" and "All 4 tables match". Step 5 gives 20
-  passed. Before step 4, it gives 18 passed and 2 skipped.
+  nb05", "All 29 tables match" and "All 4 tables match". Step 5 gives 26
+  passed. Before step 4, it gives 24 passed and 2 skipped.
 - **PBMC3K outputs** go to `data/`, `models/` and `figures/`.
   `reproduce.sh` also re-runs the five notebooks in place, so git shows
   them as modified.
@@ -284,6 +284,13 @@ saved models unchanged (Log Hao Results).
 | PyTorch Feedforward NN | 0.9545 | 0.9411 | 0.9540 | nb05 c36 [32], c38 [34] |
 | XGBoost | 0.9639 | 0.8970 | 0.9634 | nb05 c32 [28], c38 [34] |
 | Random Forest | 0.9639 | 0.8800 | 0.9622 | nb05 c34 [30], c38 [34] |
+
+Logistic Regression's lead was not statistically significant. In exact
+McNemar tests, chosen after seeing the results, p was 0.36 against both
+Random Forest and XGBoost, and 0.052 against the NN (Log 2026-12-23,
+"Model Comparison on the PBMC3K Test Cells"). XGBoost had no class
+weighting, while the other three models did (Log 2026-12-23,
+"Correction: XGBoost Was Not Class-Weighted").
 
 The default Logistic Regression is deliberately not scored on the test
 set, so that each reported model touches it once. No eight-class test
