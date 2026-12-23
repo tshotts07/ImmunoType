@@ -1057,6 +1057,8 @@ GridSearchCV chose C=0.0001 (5-fold CV macro F1 0.9597), the smallest value in t
 
 For each class, the top 10 genes are taken from four per-class methods: positive Logistic Regression coefficients, and Random Forest, XGBoost and NN SHAP. SHAP genes are ranked by mean absolute SHAP value for that class's output over all 300 sample cells, and a gene's direction is the sign of the correlation between its expression and its SHAP value (+ means higher expression pushes towards the class). A gene is **consistent** only if it is in the top 10 of all four methods and its direction is + in all four. Global Random Forest and XGBoost importance is not per class and is not part of the rule. The SHAP figures rank by signed mean SHAP over each class's own cells, so their rankings can differ from the comparison tables.
 
+Added later on 2026-12-23: this rule, including the top-10 cutoff, was set before any eight-class gene results were seen. Other cutoffs were not tested.
+
 ### Consistent Genes per Class
 
 | Class (cells in sample) | Consistent genes |
@@ -1424,6 +1426,26 @@ Method: two-sided exact McNemar test on the saved eight-class models, comparing 
 None of the differences is significant at 0.05, so Logistic Regression had the highest score on PBMC3K but was not clearly better than the other models. This does not show that the models are equally good: only 19 to 22 cells separate each pair, so the test can only detect large differences.
 
 Limits: the p-values are not corrected for making three comparisons. The test compares accuracy, not macro F1. It covers one train/test split of one donor, and the labels are derived.
+
+## CD8 Subtype Calls on Hao Day 0 (2026-12-23)
+
+**Chosen after seeing the results.** This breakdown was not in the plan. It describes the CD8 T cell errors and is not a validation result. It uses the saved day 0 predictions; no model was run (`scripts/hao_error_analysis.py`, table `external_validation/scores/error_analysis/cd8_calls_by_label.csv`).
+
+Each entry is the number of cells called CD8 T / CD4 T / NK.
+
+| Hao label (cells) | LR | RF | XGB | NN |
+|---|---:|---:|---:|---:|
+| CD8 Naive (3,267) | 5 / 3,261 / 0 | 5 / 3,262 / 0 | 4 / 3,263 / 0 | 4 / 3,263 / 0 |
+| CD8 TCM (910) | 20 / 889 / 1 | 10 / 900 / 0 | 5 / 905 / 0 | 12 / 897 / 1 |
+| CD8 TEM (3,928) | 2,084 / 540 / 1,304 | 3,194 / 576 / 158 | 2,984 / 662 / 282 | 1,841 / 949 / 1,137 |
+| CD8 Proliferating (17) | 4 / 0 / 8 | 11 / 1 / 2 | 9 / 3 / 3 | 1 / 3 / 4 |
+
+The few remaining cells were called Dendritic cells, except one CD8 TEM cell that the NN called a Platelet.
+
+- All four models called almost every CD8 Naive and CD8 TCM cell a CD4 T cell.
+- The models differ mainly on CD8 TEM. LR and NN called 33% and 29% of these cells NK, against 4% for RF and 7% for XGB.
+
+This fits our CD8 T class coming from the cytotoxic, CD3D-high part of the NK cluster, but that explanation was not tested. CD8 Proliferating has only 17 cells and is descriptive only.
 
 ## Notes for the Final Paper
 

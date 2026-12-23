@@ -1,6 +1,6 @@
-"""Day 0 error breakdown and merged T cell scores for the Hao 2021 validation.
+"""Day 0 error breakdown, CD8 subtype calls and merged T cell scores for the Hao 2021 validation.
 
-NOT IN THE PLAN: both analyses were chosen after seeing the results. They
+NOT IN THE PLAN: all of these analyses were chosen after seeing the results. They
 describe the errors and are not validation results. See docs/research_log.md,
 "External Validation Results: Hao 2021 PBMC (2026-12-23)".
 
@@ -58,6 +58,18 @@ def cd8_recall_by_label(cells):
     return pd.DataFrame(rows)
 
 
+def cd8_calls_by_label(cells):
+    """What each model called the cells of each Hao CD8 label (counts per class)."""
+    rows = []
+    for model in MODELS:
+        for label in LABEL_MAP["CD8 T cells"]:
+            called = cells.loc[cells["celltype.l2"] == label, f"pred_{model}"]
+            counts = called.value_counts().reindex(sorted(LABEL_MAP), fill_value=0)
+            check(counts.sum() == len(called), f"{model}: a {label} call is outside the eight classes")
+            rows.append({"model": model, "hao_label": label, "n_cells": len(called), **counts.to_dict()})
+    return pd.DataFrame(rows)
+
+
 def merged_t_cell_scores(cells):
     """Exploratory: CD4 T and CD8 T cells as one class, in labels and calls (7 classes)."""
     truth = cells["true_class"].replace(MERGE)
@@ -88,6 +100,7 @@ def main():
     tables = {
         "error_breakdown": error_breakdown(cells),
         "cd8_recall_by_label": cd8_recall_by_label(cells),
+        "cd8_calls_by_label": cd8_calls_by_label(cells),
         "merged_t_cell_scores_exploratory": merged_t_cell_scores(cells),
     }
     out.mkdir()

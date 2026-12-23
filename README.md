@@ -148,7 +148,7 @@ Notes:
   violin plot in notebook 03, which can look slightly different each
   time.
 - **Success looks like this:** step 4 prints "Control (a) reproduces
-  nb05", "All 29 tables match" and "All 3 tables match". Step 5 gives 20
+  nb05", "All 29 tables match" and "All 4 tables match". Step 5 gives 20
   passed. Before step 4, it gives 18 passed and 2 skipped.
 - **PBMC3K outputs** go to `data/`, `models/` and `figures/`.
   `reproduce.sh` also re-runs the five notebooks in place, so git shows

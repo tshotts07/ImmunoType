@@ -1,0 +1,17 @@
+model,hao_label,n_cells,B cells,CD14 Monocytes,CD16 Monocytes,CD4 T cells,CD8 T cells,Dendritic cells,NK cells,Platelets
+Logistic Regression,CD8 Naive,3267,0,0,0,3261,5,1,0,0
+Logistic Regression,CD8 TCM,910,0,0,0,889,20,0,1,0
+Logistic Regression,CD8 TEM,3928,0,0,0,540,2084,0,1304,0
+Logistic Regression,CD8 Proliferating,17,0,0,0,0,4,5,8,0
+Random Forest,CD8 Naive,3267,0,0,0,3262,5,0,0,0
+Random Forest,CD8 TCM,910,0,0,0,900,10,0,0,0
+Random Forest,CD8 TEM,3928,0,0,0,576,3194,0,158,0
+Random Forest,CD8 Proliferating,17,0,0,0,1,11,3,2,0
+XGBoost,CD8 Naive,3267,0,0,0,3263,4,0,0,0
+XGBoost,CD8 TCM,910,0,0,0,905,5,0,0,0
+XGBoost,CD8 TEM,3928,0,0,0,662,2984,0,282,0
+XGBoost,CD8 Proliferating,17,0,0,0,3,9,2,3,0
+PyTorch NN,CD8 Naive,3267,0,0,0,3263,4,0,0,0
+PyTorch NN,CD8 TCM,910,0,0,0,897,12,0,1,0
+PyTorch NN,CD8 TEM,3928,0,0,0,949,1841,0,1137,1
+PyTorch NN,CD8 Proliferating,17,0,0,0,3,1,9,4,0
