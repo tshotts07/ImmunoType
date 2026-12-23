@@ -71,9 +71,8 @@ all dated 2026-12-23, have short names:
 
 ## Current Status
 
-**Phases 0–4 are complete. Phase 5 (Gene-Level Interpretation) is in
-progress. In Phase 6, the external validation test is done and the final
-synthesis is not.**
+**Phases 0–5 are complete. In Phase 6, the external validation test is
+complete and the final report is in progress.**
 
 ## Phase Roadmap
 
@@ -84,8 +83,8 @@ synthesis is not.**
 | 2 | Preprocessing | Complete | QC, filtering, normalization, log transformation, HVGs, scaling/PCA decisions, and processed AnnData checkpoints. |
 | 3 | Cell-Type Annotation | Complete | Leiden clustering, DE genes, CellMarker 3.0 reference comparison, scoring, validation, and final labels. |
 | 4 | Supervised Machine Learning | Complete | Compare Logistic Regression, Random Forest, XGBoost, and PyTorch on a common PBMC3K feature space. |
-| 5 | Gene-Level Interpretation | In progress | Interpret coefficients/feature importance and use SHAP to identify biologically meaningful predictive genes. |
-| 6 | External Validation and Final Synthesis | In progress | Test on independently annotated PBMC data (done, Log Hao Results) and consolidate final conclusions and deliverables. |
+| 5 | Gene-Level Interpretation | Complete | Interpret coefficients/feature importance and use SHAP to identify biologically meaningful predictive genes. |
+| 6 | External Validation and Final Synthesis | In progress | Test on independently annotated PBMC data (complete) and write the final report (in progress). |
 
 ## Pipeline Notebooks
 
@@ -688,7 +687,7 @@ The project aims to record:
 ## Current Next Step
 
 The external validation test is done (Log Hao Results). What remains is
-to finish Phase 5 and the final synthesis in Phase 6. PyTorch NN SHAP attribution is now done (nb06 c12 [13] to c14
+to write the final report in Phase 6. PyTorch NN SHAP attribution is now done (nb06 c12 [13] to c14
 [15]). Splitting the NK cells cluster showed that most of it was CD8 T
 cells (271 of 425, nb03 c71 [71]). NKG7, CCL5, and GZMK still rank high
 for CD4 T cells, but higher expression pushes predictions away from that

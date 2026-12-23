@@ -931,6 +931,8 @@ The Dendritic cell proliferation genes flagged in the Logistic Regression coeffi
 
 XGBoost SHAP attribution is complete and cross-validated against the Logistic Regression coefficients, both models' global feature importance, and Random Forest SHAP. Only PyTorch NN SHAP attribution remains before Phase 5's interpretation work is finished.
 
+Phase 5 closed (2026-12-23): PyTorch NN SHAP attribution is done, and the final gene interpretation is in "Eight-Class Gene Interpretation (2026-12-23)" below.
+
 ## Reproducibility Audit and Evaluation-Order Fix (2026-11-24)
 
 ### Stale Notebook State
