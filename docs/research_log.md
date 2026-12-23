@@ -998,6 +998,55 @@ The two gene sets share 1,682 of 2,000 genes. 4 of 527 test predictions differed
 
 The difference (2 test cells; accuracy -0.0038, macro F1 -0.0030) is too small to separate from ordinary variation between two gene sets. From now on, HVGs will be selected on training cells only. This measures the gene selection leak only. The labels still come from clustering all cells, including the test cells, and that effect is not measured here.
 
+## Eight-Class Retraining Results (2026-12-23)
+
+The four models were retrained on the eight-class labels with the train-only gene selection. The split is unchanged in form (`test_size=0.20`, `random_state=42`, stratified on the eight labels; 2,106 train, 527 test), and the 2,000 HVGs are now selected on the training cells only (`05_machine_learning.ipynb` cells 4 and 5; 1,669 shared with the previous all-cell set). Model settings are unchanged except that 0.0001 and 0.001 were added to the Logistic Regression C grid. These results are not directly comparable with the six-class results above, because the labels, the split, and the gene set all changed.
+
+### Final Class Counts
+
+| Cell type | Cells | Train | Test |
+|---|---:|---:|---:|
+| CD4 T cells | 1,175 | 940 | 235 |
+| CD14 Monocytes | 464 | 371 | 93 |
+| B cells | 342 | 274 | 68 |
+| CD8 T cells | 271 | 217 | 54 |
+| CD16 Monocytes | 175 | 140 | 35 |
+| NK cells | 154 | 123 | 31 |
+| Dendritic cells | 43 | 34 | 9 |
+| Platelets | 9 | 7 | 2 |
+
+### Held-Out Test Results
+
+| Model | Accuracy | Macro F1 | Weighted F1 |
+|---|---:|---:|---:|
+| Logistic Regression (tuned, C=0.0001) | 0.9734 | 0.9646 | 0.9734 |
+| XGBoost | 0.9639 | 0.8970 | 0.9634 |
+| Random Forest | 0.9639 | 0.8800 | 0.9622 |
+| PyTorch Feedforward NN | 0.9545 | 0.9411 | 0.9540 |
+
+These scores measure how well each model recovers cluster-derived labels, not independently verified cell types. Dendritic cells (9) and Platelets (2) have too few test cells for reliable per-class scores, and they strongly affect macro F1.
+
+Logistic Regression was best on every measure. The order of the other three depends on the metric: XGBoost and Random Forest tie on accuracy, ahead of the NN; the NN is second on macro F1, ahead of XGBoost and Random Forest; and XGBoost leads Random Forest and the NN on weighted F1. The NN stopped early at epoch 28 with a best validation macro F1 of 0.9413.
+
+### Logistic Regression Confusion Matrix
+
+| True \ Predicted | B | CD14 Mono | CD16 Mono | CD4 T | CD8 T | Dendritic | NK | Platelets |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| B cells | 68 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| CD14 Monocytes | 0 | 90 | 3 | 0 | 0 | 0 | 0 | 0 |
+| CD16 Monocytes | 0 | 0 | 35 | 0 | 0 | 0 | 0 | 0 |
+| CD4 T cells | 2 | 0 | 0 | 231 | 2 | 0 | 0 | 0 |
+| CD8 T cells | 0 | 0 | 0 | 3 | 48 | 0 | 3 | 0 |
+| Dendritic cells | 0 | 0 | 0 | 0 | 0 | 8 | 1 | 0 |
+| NK cells | 0 | 0 | 0 | 0 | 0 | 0 | 31 | 0 |
+| Platelets | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 |
+
+The model misclassifies 14 of 527 test cells (513 correct). 11 of the 14 errors involve a boundary with one of the two new classes: 3 CD14 Monocytes predicted as CD16 Monocytes, 3 CD8 T cells predicted as CD4 T cells, 3 CD8 T cells predicted as NK cells, and 2 CD4 T cells predicted as CD8 T cells. The other 3 are 2 CD4 T cells predicted as B cells and 1 Dendritic cell predicted as an NK cell.
+
+### Best C at the Grid Edge
+
+GridSearchCV chose C=0.0001 (5-fold CV macro F1 0.9597), the smallest value in the grid. The grid was left unchanged: the test scores had already been seen when this was noticed, so extending the grid now would select C with knowledge of the test results.
+
 ## Notes for the Final Paper
 
 The preprocessing methodology should be justified using both:
