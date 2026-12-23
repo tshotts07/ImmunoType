@@ -127,6 +127,7 @@ pip install -r requirements-lock.txt
 # 3. PBMC3K: download the data, run all notebooks, build the models (5 min)
 ./reproduce.sh
 python scripts/compare_models_pbmc3k.py        # optional: McNemar tests on the test cells
+python scripts/check_shap_background.py        # optional: gene stability with other SHAP backgrounds
 
 # 4. External validation on Hao 2021 (needs the models from step 3)
 python scripts/download_hao.py                 # 1.2 GB download (48 s)
@@ -449,6 +450,13 @@ all four (nb06 c16, c17 [17]):
 | Dendritic cells (5) | HLA-DQA1 |
 | NK cells (17) | GNLY, GZMB, PRF1 |
 | Platelets (1) | none |
+
+Two of the B cell genes are less stable. HLA-DRA drops out when SHAP
+genes are ranked on each class's own cells (Log 2026-12-23, "Eight-Class
+Gene Interpretation"). HLA-DQA1 drops out for B cells in 2 of 15 runs
+with different NN background cells, a check chosen after seeing the
+results (`scripts/check_shap_background.py`; Log 2026-12-23, "SHAP
+Background Check for the Consistent Genes").
 
 FTL is not a consistent CD14 Monocyte gene and NKG7 is not a consistent
 NK cell gene: both are missing from the NN top 10 for those classes.

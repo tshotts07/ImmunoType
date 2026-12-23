@@ -4,7 +4,7 @@
 
 Can machine learning identify immune cell types from gene activity alone, and which genes does it rely on? I trained four models on a small public blood dataset from one donor, then tested them on eight people they had never seen.
 
-On held-out cells from the original donor, the best model labeled 97.3% correctly. On 50,832 cells from the new donors, the four models scored 83.0% to 85.6%, and their ranking by macro F1 reversed.
+On held-out cells from the original donor, the best model agreed with my own cluster labels 97.3% of the time. On 50,832 cells from the new donors, the four models scored 83.0% to 85.6%, and their ranking by macro F1 reversed.
 
 Most cell types carried over well. CD8 T cells did not: every model missed at least 60% of them. My best explanation is that my CD8 class was too narrow. It was built from cell-killing T cells, so the models learned that pattern and not CD8 T cells in general.
 
@@ -130,6 +130,8 @@ The real test was whether the models work on people they have never seen. [Hao e
 
 Accuracy on Hao was 85.6% for Random Forest, 84.7% for XGBoost, 83.7% for the neural network and 83.0% for Logistic Regression. XGBoost and the neural network were nearly tied on macro F1, only 0.0005 apart. If I had tested only on PBMC3K and picked the winner, I would have chosen the model that came last here. Random Forest’s small drop is partly misleading: its PBMC3K score was already held down by 11 rare test cells, and its accuracy fell by almost 11 points.
 
+I had also planned a second version of this test, where I rescaled each gene using Hao’s own averages and spreads. Random Forest fell from first to third. Macro F1 was 0.840 for the neural network, 0.831 for Logistic Regression, 0.826 for Random Forest and 0.774 for XGBoost. This result is secondary because it uses information from the test data itself.
+
 ### Most cell types carried over, but CD8 T cells did not
 
 ![F1 by cell type for the four models on Hao day 0: CD8 T cells are lowest at 0.34 to 0.49, every other type is at 0.71 or higher, and B cells are highest at 0.99 to 1.00](../figures/report_f1_by_type.png)
@@ -146,9 +148,9 @@ CD8 T cells were where it broke down. Logistic Regression found only 2,113 of 8,
 | Central memory | 910 | 20 | 889 | 1 |
 | Effector memory | 3,928 | 2,084 | 540 | 1,304 |
 
-I had predicted that naive cells would be called CD4 T, and they almost all were, by every model. But they were only about half of Logistic Regression’s misses, compared with 64% for XGBoost and 67% for Random Forest. Without them, Logistic Regression still found just 43% of the CD8 T cells. Random Forest did better, at 66%, but it also missed almost every naive and central memory cell.
+I had predicted that naive cells would be called CD4 T, and they almost all were, by every model. But they were only about half of Logistic Regression’s misses, compared with 64% for XGBoost and 67% for Random Forest. Without them, Logistic Regression still found just 43% of the CD8 T cells. Random Forest did better, at 66%, but it also missed almost every naive and central memory cell. Finding more CD8 T cells had a cost too: it called 1,143 NK cells CD8, against 159 for Logistic Regression.
 
-My best explanation is that my CD8 class was too narrow. It came from cell-killing T cells in my old NK group, so the models learned “cell-killing T cell” and not “CD8 T cell”. The reverse error fits this: Logistic Regression called 560 of 678 cell-killing CD4 T cells CD8. CD8A, CD8B and CD3D were also missing from my 2,000 genes. I have not tested this explanation by retraining.
+My best explanation is that my CD8 class was too narrow. It came from cell-killing T cells in my old NK group, so the models learned “cell-killing T cell” and not “CD8 T cell”. The reverse error fits this: Logistic Regression called 560 of 678 cell-killing CD4 T cells CD8. MAIT cells, a T cell type I didn’t score, fit it too: every model called most of the 808 cells CD8. CD8A, CD8B and CD3D were also missing from my 2,000 genes. I have not tested this explanation by retraining.
 
 Mix-ups among CD4 T, CD8 T and NK cells made up 81% to 93% of each model’s errors. As a check I chose after seeing the results, I merged CD4 and CD8 T cells into one class. Accuracy rose to between 94% and 96%. The models recognize the main cell families well, but not the line between these two T cell types.
 
@@ -156,7 +158,7 @@ Mix-ups among CD4 T, CD8 T and NK cells made up 81% to 93% of each model’s err
 
 I can’t say exactly what caused the drop, because the donors, technology and labels all changed at once. The control suggests the missing genes were not a major cause, but it had only 2 Platelets, and I didn’t measure the effect of the missing genes on Hao. Hao’s labels are also not fully independent, because they partly use RNA. I did not score the 2,532 day 0 cells whose types didn’t match any of my eight.
 
-If I had to pick one model for new data, I would pick Random Forest, which had the highest macro F1 for all eight donors. But Hao is only one outside dataset, so I wouldn’t call that settled.
+With the data used as it is, I would pick Random Forest, which had the highest macro F1 for all eight donors. But the order changed after rescaling, and Hao is only one outside dataset, so I wouldn’t call that settled.
 
 ## Limitations and next steps
 
@@ -168,6 +170,9 @@ Other limits:
 - **Imperfect T cell classes.** Some naive CD8 T cells probably remain in my CD4 class. My CD8 class may include other T cell types, such as MAIT or gamma-delta cells.
 - **Few rare cells.** The training cells included only 34 Dendritic cells and 7 Platelets.
 - **Untested choices.** I fixed the number of genes at 2,000 and did not compare other values.
+- **No doublet detection.** I didn’t check for doublets, where two cells are read as one, so some could be in my training data.
+- **No comparison with existing tools.** I can’t say how my models compare with other cell-labeling tools.
+- **Two batches in Hao.** Four donors are in one batch and four in the other, so I can’t fully separate donor differences from batch differences.
 
 The next step is to rebuild the CD8 class so it includes naive and memory cells, add genes such as CD8A and CD8B, and retrain. That would test my explanation directly. It would also need a second outside dataset, because I have now seen the Hao results and can no longer treat them as a fresh test.
 

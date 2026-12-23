@@ -1485,6 +1485,14 @@ Added later, because "Eight-Class Retraining Results" says these values were add
 - `tests/test_saved_models.py` adds 6 tests: the saved Random Forest, XGBoost and PyTorch NN reproduce their PBMC3K test scores, and the McNemar counts and exact p-values against each of them match the logged ones. There are now 26 tests, up from 20.
 - In `01_dataset_exploration.ipynb`, a code comment said 32728 genes. It now says 32738, which is what the output has always shown. The notebook was not re-run and its outputs did not change.
 
+## Why PBMC3K Was Also Used for the Models (2026-12-23)
+
+Recorded on 2026-12-23, not at the time of the decision. The Phase 1 decision was to use PBMC3K to develop the preprocessing and PBMC68K Reduced to develop the models. The models were trained on PBMC3K instead, because PBMC68K Reduced was already processed and labeled, with only 700 cells and 765 genes.
+
+## SHAP Background Script Added to the Repo (2026-12-23)
+
+The check in "SHAP Background Check for the Consistent Genes" can now be repeated with `scripts/check_shap_background.py`, so that entry's note that the script is not in the repo no longer applies. The repo version gave the same result: HLA-DQA1 for B cells dropped out in 2 of 15 runs (ranks 11 and 13), and every other consistent gene stayed in the top 10. It prints the result and writes no files.
+
 ## Notes for the Final Paper
 
 The preprocessing methodology should be justified using both:
