@@ -46,7 +46,7 @@ I compared four models that learn in different ways: Logistic Regression, Random
 
 **Split.** I used 80% of the cells for training (2,106) and kept 20% for testing (527), with the same split for every model. I kept the class proportions the same because some types are so rare. With only 9 Platelets, a purely random split would have had about a 13% chance of putting none in the test set. The neural network also held back 422 of its training cells to decide when to stop.
 
-**Main score.** I used macro F1, which gives all eight cell types equal weight. A model could miss both test Platelets and lose only about 0.4% accuracy, but up to 12.5 points of macro F1. The downside is that with so few test cells, a single Platelet can move the score by about 4 points. I therefore report accuracy too.
+**Main score.** I used macro F1, which gives all eight cell types equal weight. A model could miss both test Platelets and lose only about 0.4% accuracy, but at least 12.5 points of macro F1. The downside is that with so few test cells, a single Platelet can move the score by about 4 points. I therefore report accuracy too.
 
 **Gene selection.** The models use the 2,000 most variable genes. I first picked these using all the cells, which gave the test cells a say in what the models could use. To see how much it mattered, I ran Logistic Regression both ways on the six-class labels. It got 520 of 527 test cells right with the leak and 518 without, and only 4 predictions changed. The final models use genes picked from the training cells only.
 
@@ -67,29 +67,13 @@ Logistic Regression had the top score on PBMC3K, but not by a clear margin.
 | Random Forest | 508 | 96.4% | 0.880 |
 | Neural network | 503 | 95.4% | 0.941 |
 
-I compared the models cell by cell with an exact McNemar test, which I chose after seeing the results. None of the differences was significant at 0.05: p = 0.36 against both Random Forest and XGBoost, and p = 0.053 against the neural network. That doesn’t mean the models are equally good, because a test set this small can only detect large differences.
+I compared the models cell by cell with an exact McNemar test, which I chose after seeing the results. None of the differences was significant at 0.05: p = 0.36 against both Random Forest and XGBoost, and p = 0.052 against the neural network. That doesn’t mean the models are equally good, because a test set this small can only detect large differences.
 
 The macro F1 gap over the tree models looks bigger than it is. Most of it comes from Dendritic cells and Platelets, which have only 11 test cells between them. It is still notable that the simplest of the four models kept up with the more complex ones.
 
-*Chart: Most mistakes are between related cell types (Logistic Regression confusion matrix, 527 PBMC3K test cells. Source: project research log.)*
+![Confusion matrix for Logistic Regression on the 527 PBMC3K test cells: 513 correct on the diagonal and 14 mistakes, mostly between CD4 T, CD8 T and NK cells and between the two monocyte types](../figures/report_confusion_matrix.png)
 
-+ Logistic Regression on PBMC3K: 14 of 527 test cells wrong (blue)
-+ Predicted type
-+ True type · B cells · Dendritic · NK · Platelets
-+ B cells called B cells: 68 cells
-+ CD14 mono called CD14 mono: 90 cells
-+ CD14 mono called CD16 mono: 3 cells (blue)
-+ CD16 mono called CD16 mono: 35 cells
-+ CD4 T called B cells: 2 cells (blue)
-+ CD4 T called CD4 T: 231 cells
-+ CD4 T called CD8 T: 2 cells (blue)
-+ CD8 T called CD4 T: 3 cells (blue)
-+ CD8 T called CD8 T: 48 cells
-+ CD8 T called NK: 3 cells (blue)
-+ Dendritic called Dendritic: 8 cells
-+ Dendritic called NK: 1 cells (blue)
-+ NK called NK: 31 cells
-+ Platelets called Platelets: 2 cells
+*Logistic Regression on the 527 PBMC3K test cells. Mistakes are in blue.*
 
 Of Logistic Regression’s 14 mistakes, 11 were between closely related cell types. CD4 and CD8 T cells were the hardest to tell apart, with 5 errors. They share most of their genes, and CD8A and CD8B, which best separate them, were not among the 2,000 genes the models used. Three CD8 T cells were called NK cells, which use many of the same cell-killing genes. Three CD14 monocytes were called CD16 monocytes, a closely related type. The other three errors did not fit this pattern.
 
@@ -138,63 +122,17 @@ The real test was whether the models work on people they have never seen. [Hao e
 
 ### Every model scored lower, and the ranking reversed
 
-*Chart: The model ranking reversed on new people (Macro F1 on 527 PBMC3K test cells and 50,832 Hao day 0 cells. The scale does not start at zero. Source: project research log.)*
+![Macro F1 for the four models on PBMC3K and on Hao day 0: Logistic Regression falls from 0.965 to 0.821, the neural network from 0.941 to 0.829, XGBoost from 0.897 to 0.830, and Random Forest from 0.880 to 0.867](../figures/report_ranking.png)
 
-+ Macro F1. Random Forest (blue) went from last to first.
-+ PBMC3K test cells · Hao, 8 new people
-+ Logistic Regression: 0.965 to 0.821
-+ Logistic Regression 0.965 · 0.821 Logistic Regression
-+ Neural network: 0.941 to 0.829
-+ Neural network 0.941 · 0.829 Neural network
-+ XGBoost: 0.897 to 0.830
-+ XGBoost 0.897 · 0.830 XGBoost
-+ Random Forest: 0.880 to 0.868 (blue)
-+ Random Forest 0.880 · 0.868 Random Forest
+*Macro F1 on the 527 PBMC3K test cells and the 50,832 Hao day 0 cells. The scale does not start at zero.*
 
 Accuracy on Hao was 85.6% for Random Forest, 84.7% for XGBoost, 83.7% for the neural network and 83.0% for Logistic Regression. If I had tested only on PBMC3K and picked the winner, I would have chosen the model that came last here. Random Forest’s small drop is partly misleading: its PBMC3K score was already held down by 11 rare test cells, and its accuracy fell by almost 11 points.
 
 ### Most cell types carried over, but CD8 T cells did not
 
-*Chart: CD8 T cells were the weak spot for all four models (F1 by cell type for all four models, 50,832 Hao day 0 cells. Source: project research log.)*
+![F1 by cell type for the four models on Hao day 0: CD8 T cells are lowest at 0.34 to 0.49, every other type is at 0.71 or higher, and B cells are highest at 0.99 to 1.00](../figures/report_f1_by_type.png)
 
-+ F1 on Hao day 0 cells. Each dot is one model; the range is on the right.
-+ F1 score (1 is perfect)
-+ B cells · 0.99–1.00
-+ XGBoost, B cells: 0.992
-+ Neural network, B cells: 0.998
-+ CD14 monocytes: 0.95–0.99
-+ Logistic Regression, CD14 monocytes: 0.952
-+ Random Forest, CD14 monocytes: 0.988
-+ XGBoost, CD14 monocytes: 0.986
-+ Neural network, CD14 monocytes: 0.969
-+ CD16 monocytes: 0.79–0.94
-+ Logistic Regression, CD16 monocytes: 0.786
-+ XGBoost, CD16 monocytes: 0.944
-+ Neural network, CD16 monocytes: 0.861
-+ Platelets · 0.71–0.94
-+ Logistic Regression, Platelets: 0.936
-+ Random Forest, Platelets: 0.943
-+ XGBoost, Platelets: 0.714
-+ Neural network, Platelets: 0.928
-+ NK cells · 0.87–0.87
-+ Random Forest, NK cells: 0.873
-+ XGBoost, NK cells: 0.866
-+ Neural network, NK cells: 0.869
-+ Dendritic cells · 0.84–0.90
-+ Logistic Regression, Dendritic cells: 0.841
-+ Random Forest, Dendritic cells: 0.904
-+ XGBoost, Dendritic cells: 0.869
-+ Neural network, Dendritic cells: 0.862
-+ CD4 T cells: 0.80–0.81
-+ Random Forest, CD4 T cells: 0.807
-+ XGBoost, CD4 T cells: 0.797
-+ Neural network, CD4 T cells: 0.802
-+ CD8 T cells: 0.34–0.49
-+ Logistic Regression, CD8 T cells: 0.381
-+ Random Forest, CD8 T cells: 0.487
-+ XGBoost, CD8 T cells: 0.469
-+ Neural network, CD8 T cells: 0.345
-+ XGBoost
+*F1 by cell type on the 50,832 Hao day 0 cells. Each dot is one model.*
 
 With Logistic Regression, CD4 T cells and CD16 monocytes were the weakest after CD8 T cells. The model found 93% and 99% of them, but also put other cells into those groups, including 1,111 CD14 monocytes called CD16.
 
@@ -226,7 +164,7 @@ Other limits:
 
 - **One training donor.** All 2,633 cells came from one person.
 - **Imperfect T cell classes.** Some naive CD8 T cells probably remain in my CD4 class. My CD8 class may include other T cell types, such as MAIT or gamma-delta cells.
-- **Few rare cells.** The models learned from 34 Dendritic cells and 7 Platelets.
+- **Few rare cells.** The training cells included only 34 Dendritic cells and 7 Platelets.
 - **Untested choices.** I fixed the number of genes at 2,000 and did not compare other values.
 
 The next step is to rebuild the CD8 class so it includes naive and memory cells, add genes such as CD8A and CD8B, and retrain. That would test my explanation directly. It would also need a second outside dataset, because I have now seen the Hao results and can no longer treat them as a fresh test.

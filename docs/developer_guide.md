@@ -280,6 +280,10 @@ Current notebooks:
 
 ```text
 notebooks/01_dataset_exploration.ipynb
+notebooks/02_dataset_validation.ipynb
+notebooks/03_preprocessing.ipynb
+notebooks/05_machine_learning.ipynb
+notebooks/06_gene_interpretation.ipynb
 ```
 
 
@@ -287,7 +291,7 @@ Recommended workflow:
 
 1. Activate `.venv`
 2. Open JupyterLab
-3. Select the ImmunoType kernel
+3. Select the Python 3 kernel from `.venv`
 4. Run notebook cells
 5. Save results
 
@@ -356,6 +360,8 @@ ImmunoType/
 │   ├── meeting_notes.md
 │   └── research_log.md
 │
+├── external_validation/
+│
 ├── figures/
 │
 ├── models/
@@ -363,13 +369,20 @@ ImmunoType/
 ├── notebooks/
 │
 ├── paper/
+│   └── report.md
 │
 ├── results/
+│
+├── scripts/
 │
 ├── src/
 │
 ├── tests/
 │
+├── CLAUDE.md
+├── LICENSE
+├── README.md
+├── reproduce.sh
 ├── requirements.txt
 └── requirements-lock.txt
 ```

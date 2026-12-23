@@ -72,7 +72,8 @@ all dated 2026-12-23, have short names:
 ## Current Status
 
 **Phases 0–5 are complete. In Phase 6, the external validation test is
-complete and the final report is in progress.**
+complete and the final report is in progress.** The report is in
+[`paper/report.md`](paper/report.md).
 
 ## Phase Roadmap
 
@@ -88,7 +89,9 @@ complete and the final report is in progress.**
 
 ## Pipeline Notebooks
 
-Each notebook reads the checkpoint written by the one before it.
+Notebooks 01 and 02 inspect the two candidate datasets. Notebook 03
+starts from the raw PBMC3K file, 05 reads the checkpoint from 03, and 06
+reads the models from 05.
 
 | Notebook | Phase | Produces |
 |---|---|---|
@@ -130,6 +133,7 @@ python scripts/download_hao.py                 # 1.2 GB download (48 s)
 python scripts/build_hao_dataset.py            # match genes (53 s)
 python scripts/run_hao_external_validation.py  # control and Hao tests (37 s)
 python scripts/hao_error_analysis.py           # error breakdown (2 s)
+python scripts/make_report_figures.py          # optional: redraw the figures in paper/report.md
 
 # 5. Tests
 python -m pytest tests/
@@ -597,7 +601,7 @@ classes, so it is not directly comparable with the eight-class scores
 | `scripts/hao_common.py` | Shared code |
 | `scripts/build_hao_dataset.py` | Build the matched dataset |
 | `scripts/run_hao_external_validation.py` | Run the control and Hao tests |
-| `scripts/hao_error_analysis.py` | Error breakdown and merged T cell scores |
+| `scripts/hao_error_analysis.py` | Error breakdown, CD8 subtype calls and merged T cell scores |
 | `tests/test_hao_external_validation.py` | External validation tests |
 | `external_validation/` | Gene alias table and small score tables |
 
@@ -654,7 +658,7 @@ The following articles were supplied at the beginning of the project:
    Reports Methods 3(11), 100643 (2023)\
    https://www.cell.com/cell-reports-methods/fulltext/S2667-2375(23)00314-4
 
-3. Angel A, Aran D. **xCell 2.0: robust algorithm for cell type
+3. Angel A, Naom L, Nabet-Levy S, Aran D. **xCell 2.0: robust algorithm for cell type
    proportion estimation predicts response to immune checkpoint
    blockade.** Genome Biology (2025).\
    https://doi.org/10.1186/s13059-025-03784-3
@@ -688,7 +692,7 @@ The project aims to record:
 ## Current Next Step
 
 The external validation test is done (Log Hao Results). What remains is
-to write the final report in Phase 6. PyTorch NN SHAP attribution is now done (nb06 c12 [13] to c14
+a final read of [`paper/report.md`](paper/report.md) to close Phase 6. PyTorch NN SHAP attribution is now done (nb06 c12 [13] to c14
 [15]). Splitting the NK cells cluster showed that most of it was CD8 T
 cells (271 of 425, nb03 c71 [71]). NKG7, CCL5, and GZMK still rank high
 for CD4 T cells, but higher expression pushes predictions away from that

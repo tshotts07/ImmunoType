@@ -1447,6 +1447,21 @@ The few remaining cells were called Dendritic cells, except one CD8 TEM cell tha
 
 This fits our CD8 T class coming from the cytotoxic, CD3D-high part of the NK cluster, but that explanation was not tested. CD8 Proliferating has only 17 cells and is descriptive only.
 
+## Corrections From the Final Audit (2026-12-23)
+
+The log was checked against the data, code and saved results. No result number was found to be wrong. Some items could not be re-checked, such as the 237-second run time and the timing of decisions. The original text is left as written.
+
+- **Dataset version (2026-11-24 entry, "Clean-Clone Reproduction").** "Chromium v1.1.0" should be Cell Ranger 1.1.0, which is a software version.
+- **CD4 T cell signature (Phase 5, six-class).** The absence of CD3D, CD3E and CD4 from the top gene lists is not evidence of a weak signature. They were not among the 2,000 genes, so no model could rank them.
+- **Cluster 0 (Phase 3).** "No ambiguity" is too strong. Its top marker score was for generic T cells (0.429), ahead of CD4 T cells (0.267).
+- **Eight-class counts ("Label Refinement Decision").** They are recorded under "Final Class Counts" in "Eight-Class Retraining Results", not in that entry.
+- **XGBoost correction.** The sentence it refers to is in the paragraph below the "Four-Model Comparison" table, not under "Conclusion".
+- **Gene matching rules.** One step was not described: for a gene whose ID is absent from Hao, a current HGNC symbol's Ensembl ID also counts as a candidate match. It produced no matches. It made one gene, TBCE (not a model gene), ambiguous, so it counts as missing.
+
+## Eight-Class Fresh-Clone Test (2026-12-23)
+
+The `eight-class-labels` branch was cloned from the local repo into a new folder, with a new environment built from `requirements-lock.txt`, on the original Mac (M3 Max, 48 GB memory). `reproduce.sh` took 303 seconds. All nine files in `models/` were byte-identical to the originals, every PBMC3K and Hao score matched, and no Hao prediction changed for any model. All 20 tests passed after the Hao steps. This was before `compare_models_pbmc3k.py`, the CD8 subtype table and `make_report_figures.py` were added. Other computers were not tested.
+
 ## Notes for the Final Paper
 
 The preprocessing methodology should be justified using both:

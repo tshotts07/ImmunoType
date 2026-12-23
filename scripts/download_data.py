@@ -1,6 +1,6 @@
 """Download the raw PBMC3K dataset used by notebooks/03_preprocessing.ipynb.
 
-Source: 10x Genomics "3k PBMCs from a Healthy Donor" (Chromium v1.1.0, hg19),
+Source: 10x Genomics "3k PBMCs from a Healthy Donor" (Cell Ranger 1.1.0, hg19),
 distributed as a single h5ad by scanpy via sc.datasets.pbmc3k().
 Writes data/raw/pbmc3k/pbmc3k_raw.h5ad (2,700 cells x 32,738 genes).
 """

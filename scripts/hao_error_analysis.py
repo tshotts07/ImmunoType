@@ -2,7 +2,8 @@
 
 NOT IN THE PLAN: all of these analyses were chosen after seeing the results. They
 describe the errors and are not validation results. See docs/research_log.md,
-"External Validation Results: Hao 2021 PBMC (2026-12-23)".
+"External Validation Results: Hao 2021 PBMC (2026-12-23)" and
+"CD8 Subtype Calls on Hao Day 0 (2026-12-23)".
 
 Uses only the saved per-cell predictions; no model is loaded. Run
 scripts/run_hao_external_validation.py first, then:
