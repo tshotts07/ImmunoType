@@ -1176,6 +1176,94 @@ The Conclusion under "Four-Model Comparison (Held-Out Test Set)" in Phase 4 refe
 
 The XGBoost SHAP section in Phase 5 already states this correctly. No model or reported score changes. The Phase 4 explanation that the NN's weighted loss handled class imbalance better than XGBoost's class weighting is not supported, because XGBoost had none. The original text is left as written.
 
+## External Validation: Data Checks, Gene Matching and Control (2026-12-23)
+
+Written after the Hao expression data was downloaded and checked, and before any model was run on it. No Hao results had been seen.
+
+### Files
+
+Folder: `ImmunoType_external_hao2021`, outside the repo.
+
+| File | Bytes | SHA-256 |
+|---|---:|---|
+| `GSM5008737_RNA_3P-matrix.mtx.gz` | 1,125,353,463 | `0ecba0d5463c9ecf53b1f191a4c1629cee02c99741d5e442ef3a2154b3ab0af4` |
+| `GSM5008737_RNA_3P-barcodes.tsv.gz` | 683,095 | `aae8e3ab848d9b80a3c52bde969e81c6696db2c778e9747603d0c24e6a86cee2` |
+| `GSM5008737_RNA_3P-features.tsv.gz` | 233,354 | `9f3a435942cab5fa1bf41aac342d17ec4818d8c20139b5bcb3713cdedfdee7d1` |
+| `gene_reference/Homo_sapiens.GRCh38.93.gtf.gz` | 42,921,931 | `810e3bb63bb24bd5a005b14397d69280dda34c41a612fb86a18f3c4836fce57d` |
+| `gene_reference/hgnc_complete_set.txt` | 17,077,322 | `fc4222387a3a348f28f535ceb61155ac4924812ce980af51b7a36c9db09a2165` |
+| `gene_alias_table.csv` (made here) | 1,138,592 | `d37a7e7bf7ae14d14a8aae20a1eaa32f455f7d54db139cf2c0b43abd55599772` |
+| `hao2021_3p_matched_raw_counts.h5ad` (made here) | 809,894,140 | `393bf3038dea48d76e5aa4afca42497c5ec79ba376d0c8c712d42244ba39e3a9` |
+
+The two `gene_reference` files were not named in the plan. They were needed because Hao's features file has gene symbols only. The HGNC file is the version current on 2026-12-23.
+
+### Data Checks
+
+- **Raw counts: pass.** All 354,321,830 stored values are whole numbers. Each cell's total count and gene count equal `nCount_RNA` and `nFeature_RNA` in the metadata.
+- **Barcodes: pass.** All 161,764 match the metadata one-to-one, in the same order.
+- **Gene IDs:** symbols only. Ensembl release 93, filtered to the 10x gene types, reproduces all 33,538 Hao gene names in the same order, so each Hao gene was given its release 93 Ensembl ID.
+
+### Matching Rules
+
+Applied in this order:
+
+1. Same Ensembl ID.
+2. If our ID is absent from Hao: same symbol, with a replaced Ensembl ID.
+3. If our symbol is not a current HGNC symbol: the HGNC previous-symbol record.
+4. Only one-to-one matches count. If a Hao gene is already matched by ID, or two of our genes point to the same Hao gene, the fallback match is dropped and the gene counts as missing.
+
+"Direct" means the symbols are the same; "alias" means they differ.
+
+| | Direct | Alias | Missing | Matched |
+|---|---:|---:|---:|---:|
+| All 13,692 genes | 11,771 | 1,666 | 255 | 13,437 |
+| 2,000 model genes | 1,787 | 190 | 23 | 1,977 |
+
+Rule 2 matched 102 genes (14 model genes) and rule 3 matched 8 (2 model genes: CCDC163P to CCDC163, C1orf186 to RHEX). All 21 consistent genes are present; CCL5 is the only one matched by rule 2.
+
+**Known limit:** 14 of the 102 rule 2 matches are doubtful, because in PBMC3K the matched Ensembl ID belongs to a different symbol: AL627309.1, AL136376.1, LINC00623, NBPF20, AC131097.3, AC022498.1, AC021860.1, AC090186.1, CBWD6, AC022400.2, MAP1LC3B2, AC009065.1, AC132872.2, AC018755.1. None is a model gene, so they affect only the normalization total: 0.006% of a day 0 cell's matched counts on average, 0.12% at most. The table was left unchanged.
+
+### Missing Model Genes (23)
+
+GPX1, LILRA3, CCL4L1, C5orf56, LINC00174, CASC7, RP11-423O2.5, AL590452.1, RP11-211G3.2, RP11-367G6.3, RP1-20N2.6, RP11-661A12.14, RP11-178G16.4, AP003733.1, AL928742.12, AL928768.3, AC137932.6, RP11-527L4.5, RP11-1055B8.7, RP11-108P20.1, CTC-378H22.1, CTD-2368P22.1, CTA-250D10.23.
+
+They are filled with the training mean, as planned. None is a consistent gene.
+
+**GPX1.** Ensembl 93 labels GPX1 a polymorphic pseudogene, a type that is filtered out of the 10x gene list, so it is not in Hao's matrix. In PBMC3K its mean log1p expression is 4.82 in Platelets, 2.61 in CD14 Monocytes, 2.20 in Dendritic cells and 1.23 in CD16 Monocytes, against 0.20 to 0.65 in the other classes. Filling it removes that signal and may lower scores, especially for Platelets. The plan is unchanged.
+
+**PDE4C.** This model gene is matched but is zero in every day 0 cell. The main test uses those zeros as observed. In the rescaling analysis it has zero variance, so under the plan's rule it is set to the training mean, and that analysis sets 24 genes to the training mean, not 23.
+
+### Counts Kept After Matching
+
+The matched genes keep 99.0% of all Hao counts. At day 0, the median cell keeps 99.4%. All cells are kept, as planned.
+
+| Day 0 label | Cells | Under 90% | Under 50% |
+|---|---:|---:|---:|
+| Plasmablast (not scored) | 106 | 97 | 11 |
+| Eryth (not scored) | 30 | 30 | 27 |
+| HSPC (not scored) | 138 | 1 | 0 |
+| CD14 Mono | 16,631 | 4 | 0 |
+| CD4 TCM | 4,317 | 3 | 0 |
+| NK | 5,423 | 3 | 0 |
+| B naive | 2,122 | 2 | 1 |
+| NK_CD56bright | 285 | 2 | 1 |
+| B intermediate | 832 | 1 | 0 |
+| B memory | 1,090 | 1 | 0 |
+| CD4 TEM | 1,239 | 1 | 0 |
+| CD8 Naive | 3,267 | 1 | 0 |
+| Treg | 793 | 1 | 0 |
+| All other labels | 17,091 | 0 | 0 |
+| **All day 0 cells** | **53,364** | **147** | **40** |
+| **Scored cells only** | **50,832** | **19** | **2** |
+
+In the 147 cells, most of the unmatched counts come from hemoglobin genes (HBB, HBA2) and immunoglobulin genes (IGKC, IGLC2, IGHM, IGHA1), which are not among our 13,692 genes.
+
+### Control (decided before any Hao results)
+
+The 527 PBMC3K test cells are run from raw counts through the same external pipeline:
+
+- **(a) With all 13,692 genes.** This must reproduce the nb05 accuracy, macro F1 and weighted F1 of all four models. If it does not, work stops before any Hao prediction.
+- **(b) With only the 13,437 matched genes,** and the 23 missing model genes filled with the training mean. There is no pass/fail criterion. The difference from (a) shows how much gene matching alone changes the scores.
+
 ## Notes for the Final Paper
 
 The preprocessing methodology should be justified using both:
