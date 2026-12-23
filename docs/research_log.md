@@ -1170,6 +1170,12 @@ This uses the test data's own distribution, so it is an adaptation analysis and 
 
 Any later change to this plan will be logged with its date and reason, and whether results had been seen.
 
+## Correction: XGBoost Was Not Class-Weighted (2026-12-23)
+
+The Conclusion under "Four-Model Comparison (Held-Out Test Set)" in Phase 4 refers to "XGBoost/Random Forest's tree-based class weighting". This is wrong for XGBoost. `05_machine_learning.ipynb` sets no class or sample weights for XGBoost, either in the model (cell 11) or in the final fit (cell 21). This is true of both the six-class and the eight-class versions of the notebook. The other three models are class-weighted: Logistic Regression and Random Forest use `class_weight="balanced"`, and the PyTorch NN uses a weighted loss.
+
+The XGBoost SHAP section in Phase 5 already states this correctly. No model or reported score changes. The Phase 4 explanation that the NN's weighted loss handled class imbalance better than XGBoost's class weighting is not supported, because XGBoost had none. The original text is left as written.
+
 ## Notes for the Final Paper
 
 The preprocessing methodology should be justified using both:
