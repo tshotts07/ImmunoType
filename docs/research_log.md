@@ -1401,6 +1401,12 @@ This merge was chosen because the results showed CD4/CD8 confusion, so it descri
 - Donor and batch are confounded: P1 to P4 are Batch 1 and P5 to P8 are Batch 2.
 - This is one external dataset with eight donors, so the new model ranking may not hold elsewhere.
 
+## External Validation Script Moved Into the Repo (2026-12-23)
+
+The logged Hao results were produced by the original script, kept outside the repo (SHA-256 `2ce25f7ff7e2e204a5c5f6a16957749dde838d31863b7c700361a330ebd3d36c`). The repo version is `scripts/run_hao_external_validation.py` (SHA-256 `7780890df45f265963303c334e4a43af49fde7d28b33b5947e79040594f96ac8` when moved). Only paths, shared code and file checks changed; the methods did not.
+
+Run from newly downloaded data, the repo version reproduced every saved prediction for all four models (day 0, all time points and rescaled day 0), and all 30 result CSV files were byte-identical to the originals. The gene alias table and score tables are tracked in `external_validation/`.
+
 ## Notes for the Final Paper
 
 The preprocessing methodology should be justified using both:
