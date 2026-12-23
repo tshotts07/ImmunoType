@@ -951,6 +951,53 @@ All four confusion matrices (`05_machine_learning.ipynb` cells 31, 33, 35, and 3
 
 `tests/` contains 11 pytest tests (pytest 9.2.0): QC keeps 2,633 of 2,700 cells and 13,692 of 32,738 genes; the annotated checkpoint has the expected cells, 2,000 HVGs, and class counts; the split is 2,106/527, disjoint, stratified, and identical to the saved training array; and the saved tuned Logistic Regression reproduces the reported test accuracy (520/527) and macro and weighted F1 exactly. All 11 pass.
 
+## Label Refinement Decision: Six Classes to Eight (2026-12-23)
+
+### Decision
+
+The classifier will use eight classes instead of six, adding CD8 T cells and CD16 Monocytes. This was decided before any retraining, from subclustering of the existing annotated checkpoint (`pbmc3k_clustered_annotated.h5ad`, expression from `adata.raw`). The question was prompted by the Phase 5 interpretation results, where cytotoxic genes (NKG7, CCL5, GZMK) appeared among the top CD4 T cell genes. No eight-class model had been trained when this was decided.
+
+### Why
+
+The "NK cells" Leiden cluster (425 cells) is mostly CD3D+ T cells. Subclustered at resolution 0.3, it split into a CD3D-high group of 267 to 274 cells and a CD3D-low group of 151 to 158 cells in 8 of 10 seeds (about 270 T and 155 NK). At resolution 0.3 with seed 42, the CD3D-high subcluster (271 cells) had CD3D in 87.5% of cells, CD3E in 74.2%, CD8A in 51.3%, CD8B in 37.6%, NKG7 in 98.5%, CCL5 in 96.7%, and GZMK in 60.1%.
+
+The "CD14 Monocytes" Leiden cluster (639 cells) contains a stable CD16 monocyte group of about 170 cells (169 to 175 cells per seed at resolution 0.3, seeds 0 to 9). In the 168 cells that were in this group at all 10 seeds, FCGR3A was expressed in 96.4% of cells, MS4A7 in 78.0%, and CD14 in 17.9%.
+
+### Relabelling Rule
+
+The NK and CD14 Monocyte clusters are each subclustered on their own cells: 2,000 HVGs selected within the cluster (`flavor="seurat"`), scaling (`max_value=10`), PCA (`svd_solver="arpack"`), 15 neighbors on 30 PCs, and Leiden (`flavor="igraph"`, `n_iterations=2`) at resolution 0.3, repeated for seeds 0 to 9 (each seed sets PCA, neighbors, and Leiden). A subcluster is "high" for a gene if at least 50% of its cells express it (value above 0).
+
+- NK cluster: cells in the CD3D-high group in at least 6 of 10 seeds become CD8 T cells; the rest stay NK cells.
+- CD14 Monocyte cluster: the same vote with FCGR3A; cells in the FCGR3A-high group in at least 6 of 10 seeds become CD16 Monocytes; the rest stay CD14 Monocytes.
+
+### Why a Vote
+
+Seeds 2 and 7 split the NK cluster differently: only a smaller, GZMK-high part of the T cells separated as CD3D-high (161 and 178 cells), and the remainder merged with the NK cells. A single seed would therefore change the CD8 T class size by about 100 cells. A majority vote across 10 seeds removes that dependence.
+
+### CD4 T Cells Unchanged
+
+A 73-cell CD8B-enriched group in the CD4 T cluster (resolution 1.2, seed 42; CD8A 27%, CD8B 38%, CCR7 55%) was not stable. Its best-matching subcluster across seeds 0 to 9 overlapped it by a Jaccard index of only 0.15 to 0.54, and no cell was in the matched group at all 10 seeds. The CD4 T cell label is left as is.
+
+### Limits
+
+- "CD8 T cells" may include MAIT or gamma-delta T cells. MAIT markers did not form a distinct group (only 10 of 159 stable CD3D-high cells were KLRB1+ and SLC4A10+), and gamma-delta cells cannot be checked because TRDC, TRGC1, and TRGC2 are absent from the data, including the original 32,738-gene matrix.
+- Some naive CD8 T cells probably remain in "CD4 T cells".
+- The final eight-class counts will be recorded here once the rule is applied.
+
+## Gene Selection Leak Measurement (2026-12-23)
+
+The 2,000 HVGs were selected in `03_preprocessing.ipynb` on all 2,633 cells, before the train/test split, so feature selection saw the test cells. To measure the effect, the tuned Logistic Regression was refit with two gene sets on the same split as `05_machine_learning.ipynb` (2,106 train, 527 test; `test_size=0.20`, `random_state=42`, stratified), using the same pipeline and `GridSearchCV` as cells 9 and 16. Version A used the existing 2,000 HVGs. Version B used 2,000 HVGs selected on the training cells only (`flavor="seurat"`, same call as `03_preprocessing.ipynb` cell 34). The same call on all cells reproduced the existing gene set exactly, and Version A reproduced the reported result exactly (520/527).
+
+| | A: all-cell HVGs | B: train-only HVGs |
+|---|---|---|
+| Best C | 0.01 | 0.01 |
+| Test accuracy | 0.9867 (520/527) | 0.9829 (518/527) |
+| Test macro F1 | 0.9902 | 0.9872 |
+
+The two gene sets share 1,682 of 2,000 genes. 4 of 527 test predictions differed between A and B: A was correct and B wrong for 3 cells (one B cell and one NK cell predicted as CD4 T cells, one CD4 T cell predicted as an NK cell), and B was correct and A wrong for 1 (a CD4 T cell A predicted as an NK cell).
+
+The difference (2 test cells; accuracy -0.0038, macro F1 -0.0030) is too small to separate from ordinary variation between two gene sets. From now on, HVGs will be selected on training cells only. This measures the gene selection leak only. The labels still come from clustering all cells, including the test cells, and that effect is not measured here.
+
 ## Notes for the Final Paper
 
 The preprocessing methodology should be justified using both:
