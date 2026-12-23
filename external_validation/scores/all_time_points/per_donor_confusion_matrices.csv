@@ -1,0 +1,257 @@
+true,B cells,CD14 Monocytes,CD16 Monocytes,CD4 T cells,CD8 T cells,Dendritic cells,NK cells,Platelets,model,donor
+B cells,650,0,0,0,0,0,3,0,Logistic Regression,P1
+CD14 Monocytes,0,3773,378,1,0,97,0,3,Logistic Regression,P1
+CD16 Monocytes,0,4,774,0,0,6,0,0,Logistic Regression,P1
+CD4 T cells,0,0,0,5926,541,22,11,0,Logistic Regression,P1
+CD8 T cells,0,0,0,1840,1053,3,337,0,Logistic Regression,P1
+Dendritic cells,0,1,0,0,0,333,0,0,Logistic Regression,P1
+NK cells,0,0,0,1,92,18,1479,0,Logistic Regression,P1
+Platelets,0,4,4,6,1,2,1,121,Logistic Regression,P1
+B cells,1250,0,1,2,0,3,2,0,Logistic Regression,P2
+CD14 Monocytes,0,2417,271,1,0,80,0,0,Logistic Regression,P2
+CD16 Monocytes,0,2,729,0,0,0,0,0,Logistic Regression,P2
+CD4 T cells,0,0,0,5406,258,18,35,0,Logistic Regression,P2
+CD8 T cells,0,0,0,2620,726,6,145,0,Logistic Regression,P2
+Dendritic cells,1,0,0,0,0,275,0,0,Logistic Regression,P2
+NK cells,0,0,0,4,91,13,1502,0,Logistic Regression,P2
+Platelets,0,5,0,10,0,0,1,45,Logistic Regression,P2
+B cells,908,0,3,1,0,0,0,0,Logistic Regression,P3
+CD14 Monocytes,0,2898,358,1,0,63,0,1,Logistic Regression,P3
+CD16 Monocytes,0,4,758,1,0,3,1,0,Logistic Regression,P3
+CD4 T cells,0,0,0,4648,53,18,2,0,Logistic Regression,P3
+CD8 T cells,0,0,0,1102,488,3,30,0,Logistic Regression,P3
+Dendritic cells,0,0,2,0,0,248,0,0,Logistic Regression,P3
+NK cells,0,0,0,6,41,5,2371,0,Logistic Regression,P3
+Platelets,0,1,0,2,2,0,3,50,Logistic Regression,P3
+B cells,1256,0,0,1,0,0,0,0,Logistic Regression,P4
+CD14 Monocytes,0,4401,198,0,0,130,1,0,Logistic Regression,P4
+CD16 Monocytes,0,3,453,0,0,2,0,0,Logistic Regression,P4
+CD4 T cells,0,0,0,5024,60,15,4,0,Logistic Regression,P4
+CD8 T cells,0,0,1,2680,303,2,63,0,Logistic Regression,P4
+Dendritic cells,0,2,0,0,0,331,0,0,Logistic Regression,P4
+NK cells,0,0,0,2,18,6,662,0,Logistic Regression,P4
+Platelets,1,0,0,6,0,1,1,60,Logistic Regression,P4
+B cells,1777,0,0,0,0,0,0,0,Logistic Regression,P5
+CD14 Monocytes,0,6055,820,1,0,284,0,3,Logistic Regression,P5
+CD16 Monocytes,0,0,856,0,0,3,0,0,Logistic Regression,P5
+CD4 T cells,0,0,0,2841,71,7,6,0,Logistic Regression,P5
+CD8 T cells,0,0,0,1740,691,2,1172,0,Logistic Regression,P5
+Dendritic cells,2,0,0,1,0,665,0,0,Logistic Regression,P5
+NK cells,0,0,0,4,48,17,2691,0,Logistic Regression,P5
+Platelets,3,41,4,31,7,1,14,686,Logistic Regression,P5
+B cells,3198,1,0,1,0,1,3,0,Logistic Regression,P6
+CD14 Monocytes,0,4558,871,8,2,131,0,1,Logistic Regression,P6
+CD16 Monocytes,0,0,1054,0,0,2,0,0,Logistic Regression,P6
+CD4 T cells,1,0,0,4390,53,12,1,0,Logistic Regression,P6
+CD8 T cells,0,0,0,1087,330,11,75,0,Logistic Regression,P6
+Dendritic cells,0,0,0,0,0,379,0,0,Logistic Regression,P6
+NK cells,0,0,0,13,90,11,3243,0,Logistic Regression,P6
+Platelets,0,9,0,11,2,1,3,350,Logistic Regression,P6
+B cells,3364,2,0,0,0,2,1,0,Logistic Regression,P7
+CD14 Monocytes,0,7944,178,4,0,160,0,1,Logistic Regression,P7
+CD16 Monocytes,0,1,904,0,0,4,0,0,Logistic Regression,P7
+CD4 T cells,0,0,0,4836,438,25,130,0,Logistic Regression,P7
+CD8 T cells,0,0,0,1768,846,17,601,0,Logistic Regression,P7
+Dendritic cells,2,4,0,0,0,898,0,0,Logistic Regression,P7
+NK cells,0,0,0,1,36,15,2251,0,Logistic Regression,P7
+Platelets,0,22,1,22,4,0,4,448,Logistic Regression,P7
+B cells,1000,0,0,0,0,0,4,0,Logistic Regression,P8
+CD14 Monocytes,0,5950,421,10,0,214,0,2,Logistic Regression,P8
+CD16 Monocytes,0,0,750,0,0,5,1,0,Logistic Regression,P8
+CD4 T cells,0,0,0,5505,513,8,123,0,Logistic Regression,P8
+CD8 T cells,0,0,0,2174,1668,6,1879,0,Logistic Regression,P8
+Dendritic cells,1,1,0,0,0,443,0,0,Logistic Regression,P8
+NK cells,0,0,0,1,78,11,3843,0,Logistic Regression,P8
+Platelets,1,10,0,21,0,0,0,270,Logistic Regression,P8
+B cells,646,0,0,3,3,0,1,0,Random Forest,P1
+CD14 Monocytes,0,4173,78,1,0,0,0,0,Random Forest,P1
+CD16 Monocytes,0,43,740,0,0,1,0,0,Random Forest,P1
+CD4 T cells,0,1,0,5960,539,0,0,0,Random Forest,P1
+CD8 T cells,0,0,0,1835,1308,0,90,0,Random Forest,P1
+Dendritic cells,15,43,1,14,0,261,0,0,Random Forest,P1
+NK cells,0,0,0,3,354,0,1233,0,Random Forest,P1
+Platelets,0,5,4,7,1,2,1,119,Random Forest,P1
+B cells,1250,2,1,2,2,1,0,0,Random Forest,P2
+CD14 Monocytes,0,2689,73,2,0,5,0,0,Random Forest,P2
+CD16 Monocytes,0,27,704,0,0,0,0,0,Random Forest,P2
+CD4 T cells,0,0,0,5443,274,0,0,0,Random Forest,P2
+CD8 T cells,0,0,0,2619,871,1,6,0,Random Forest,P2
+Dendritic cells,15,12,1,0,0,248,0,0,Random Forest,P2
+NK cells,0,0,0,19,282,2,1307,0,Random Forest,P2
+Platelets,0,5,0,11,0,0,0,45,Random Forest,P2
+B cells,903,0,3,4,2,0,0,0,Random Forest,P3
+CD14 Monocytes,1,3248,68,1,0,3,0,0,Random Forest,P3
+CD16 Monocytes,0,18,749,0,0,0,0,0,Random Forest,P3
+CD4 T cells,0,0,0,4703,18,0,0,0,Random Forest,P3
+CD8 T cells,0,0,0,1104,519,0,0,0,Random Forest,P3
+Dendritic cells,16,14,3,6,0,211,0,0,Random Forest,P3
+NK cells,0,0,0,9,168,0,2246,0,Random Forest,P3
+Platelets,0,0,1,2,4,0,1,50,Random Forest,P3
+B cells,1253,0,0,4,0,0,0,0,Random Forest,P4
+CD14 Monocytes,0,4692,28,2,0,8,0,0,Random Forest,P4
+CD16 Monocytes,0,20,438,0,0,0,0,0,Random Forest,P4
+CD4 T cells,0,0,0,5065,36,2,0,0,Random Forest,P4
+CD8 T cells,0,0,0,2688,357,0,4,0,Random Forest,P4
+Dendritic cells,5,28,0,2,0,298,0,0,Random Forest,P4
+NK cells,0,0,0,4,79,0,605,0,Random Forest,P4
+Platelets,0,1,0,7,0,0,1,60,Random Forest,P4
+B cells,1772,0,0,5,0,0,0,0,Random Forest,P5
+CD14 Monocytes,1,7075,63,9,0,14,0,1,Random Forest,P5
+CD16 Monocytes,0,39,814,2,0,4,0,0,Random Forest,P5
+CD4 T cells,0,1,0,2870,53,0,1,0,Random Forest,P5
+CD8 T cells,0,0,0,1758,1533,0,314,0,Random Forest,P5
+Dendritic cells,12,62,1,47,0,546,0,0,Random Forest,P5
+NK cells,0,0,0,16,483,0,2261,0,Random Forest,P5
+Platelets,3,18,2,31,7,0,13,713,Random Forest,P5
+B cells,3182,1,0,16,5,0,0,0,Random Forest,P6
+CD14 Monocytes,0,5451,97,19,2,2,0,0,Random Forest,P6
+CD16 Monocytes,0,12,1044,0,0,0,0,0,Random Forest,P6
+CD4 T cells,0,0,0,4428,27,2,0,0,Random Forest,P6
+CD8 T cells,0,0,0,1118,380,2,3,0,Random Forest,P6
+Dendritic cells,5,34,0,10,0,330,0,0,Random Forest,P6
+NK cells,0,0,0,56,579,0,2722,0,Random Forest,P6
+Platelets,0,7,0,9,4,1,1,354,Random Forest,P6
+B cells,3362,2,0,4,1,0,0,0,Random Forest,P7
+CD14 Monocytes,0,8195,64,12,1,15,0,0,Random Forest,P7
+CD16 Monocytes,0,20,886,1,0,2,0,0,Random Forest,P7
+CD4 T cells,0,0,0,4898,529,0,2,0,Random Forest,P7
+CD8 T cells,0,0,0,1790,1376,4,62,0,Random Forest,P7
+Dendritic cells,33,68,0,27,1,775,0,0,Random Forest,P7
+NK cells,0,0,0,13,561,0,1729,0,Random Forest,P7
+Platelets,1,19,0,19,3,0,4,455,Random Forest,P7
+B cells,999,0,0,1,4,0,0,0,Random Forest,P8
+CD14 Monocytes,0,6507,59,17,1,12,0,1,Random Forest,P8
+CD16 Monocytes,0,13,739,0,0,3,1,0,Random Forest,P8
+CD4 T cells,0,0,0,5669,479,1,0,0,Random Forest,P8
+CD8 T cells,0,0,0,2235,3239,1,252,0,Random Forest,P8
+Dendritic cells,7,51,0,3,0,384,0,0,Random Forest,P8
+NK cells,0,0,0,9,563,0,3361,0,Random Forest,P8
+Platelets,0,5,0,23,2,0,0,272,Random Forest,P8
+B cells,639,0,0,12,2,0,0,0,XGBoost,P1
+CD14 Monocytes,0,4196,50,3,0,3,0,0,XGBoost,P1
+CD16 Monocytes,1,60,719,0,0,4,0,0,XGBoost,P1
+CD4 T cells,0,0,0,6029,469,0,2,0,XGBoost,P1
+CD8 T cells,0,0,0,1886,1235,0,112,0,XGBoost,P1
+Dendritic cells,1,50,1,16,0,266,0,0,XGBoost,P1
+NK cells,0,0,0,21,387,0,1182,0,XGBoost,P1
+Platelets,0,8,4,10,0,2,2,113,XGBoost,P1
+B cells,1243,2,0,10,1,2,0,0,XGBoost,P2
+CD14 Monocytes,0,2722,44,1,0,2,0,0,XGBoost,P2
+CD16 Monocytes,0,45,685,0,0,1,0,0,XGBoost,P2
+CD4 T cells,0,0,0,5463,254,0,0,0,XGBoost,P2
+CD8 T cells,0,0,0,2654,830,0,13,0,XGBoost,P2
+Dendritic cells,4,28,1,1,0,242,0,0,XGBoost,P2
+NK cells,0,0,0,37,288,1,1284,0,XGBoost,P2
+Platelets,0,6,0,12,0,0,0,43,XGBoost,P2
+B cells,899,1,3,6,3,0,0,0,XGBoost,P3
+CD14 Monocytes,1,3302,15,2,0,1,0,0,XGBoost,P3
+CD16 Monocytes,0,50,714,2,0,1,0,0,XGBoost,P3
+CD4 T cells,0,0,0,4705,16,0,0,0,XGBoost,P3
+CD8 T cells,0,0,0,1118,502,0,3,0,XGBoost,P3
+Dendritic cells,5,21,1,11,0,212,0,0,XGBoost,P3
+NK cells,0,0,0,25,163,0,2235,0,XGBoost,P3
+Platelets,0,3,0,10,4,0,1,40,XGBoost,P3
+B cells,1242,0,0,15,0,0,0,0,XGBoost,P4
+CD14 Monocytes,0,4710,15,3,0,2,0,0,XGBoost,P4
+CD16 Monocytes,0,41,416,0,0,1,0,0,XGBoost,P4
+CD4 T cells,0,0,0,5079,23,0,1,0,XGBoost,P4
+CD8 T cells,0,0,0,2706,340,0,3,0,XGBoost,P4
+Dendritic cells,0,34,0,5,0,294,0,0,XGBoost,P4
+NK cells,0,0,0,25,79,2,582,0,XGBoost,P4
+Platelets,0,1,0,13,1,0,0,54,XGBoost,P4
+B cells,1753,0,0,24,0,0,0,0,XGBoost,P5
+CD14 Monocytes,0,7124,15,10,0,14,0,0,XGBoost,P5
+CD16 Monocytes,0,106,732,3,1,17,0,0,XGBoost,P5
+CD4 T cells,0,2,0,2882,40,1,0,0,XGBoost,P5
+CD8 T cells,0,0,0,1789,1306,0,510,0,XGBoost,P5
+Dendritic cells,0,110,0,85,0,472,1,0,XGBoost,P5
+NK cells,0,0,0,54,425,1,2280,0,XGBoost,P5
+Platelets,4,87,2,278,32,0,14,370,XGBoost,P5
+B cells,3156,1,0,42,5,0,0,0,XGBoost,P6
+CD14 Monocytes,0,5505,24,37,1,4,0,0,XGBoost,P6
+CD16 Monocytes,0,46,1001,1,1,7,0,0,XGBoost,P6
+CD4 T cells,0,0,0,4434,21,2,0,0,XGBoost,P6
+CD8 T cells,0,0,0,1153,331,4,15,0,XGBoost,P6
+Dendritic cells,0,40,0,14,0,325,0,0,XGBoost,P6
+NK cells,0,0,0,143,437,1,2776,0,XGBoost,P6
+Platelets,2,14,0,152,8,1,1,198,XGBoost,P6
+B cells,3325,2,0,41,1,0,0,0,XGBoost,P7
+CD14 Monocytes,0,8220,28,24,1,14,0,0,XGBoost,P7
+CD16 Monocytes,0,41,859,7,0,2,0,0,XGBoost,P7
+CD4 T cells,0,0,0,4908,513,0,8,0,XGBoost,P7
+CD8 T cells,0,0,0,1822,1271,3,136,0,XGBoost,P7
+Dendritic cells,5,106,0,51,0,741,1,0,XGBoost,P7
+NK cells,0,0,0,54,485,1,1763,0,XGBoost,P7
+Platelets,1,42,2,220,7,0,4,225,XGBoost,P7
+B cells,995,0,0,6,3,0,0,0,XGBoost,P8
+CD14 Monocytes,0,6550,24,21,0,2,0,0,XGBoost,P8
+CD16 Monocytes,0,44,704,0,0,7,1,0,XGBoost,P8
+CD4 T cells,0,0,0,5720,410,0,19,0,XGBoost,P8
+CD8 T cells,0,0,0,2324,2920,0,483,0,XGBoost,P8
+Dendritic cells,1,83,0,8,0,353,0,0,XGBoost,P8
+NK cells,0,0,0,35,468,0,3430,0,XGBoost,P8
+Platelets,0,29,0,121,7,0,0,145,XGBoost,P8
+B cells,647,0,0,3,0,0,3,0,PyTorch NN,P1
+CD14 Monocytes,0,3894,247,0,0,87,0,24,PyTorch NN,P1
+CD16 Monocytes,0,7,771,0,0,6,0,0,PyTorch NN,P1
+CD4 T cells,0,0,0,6084,370,19,26,1,PyTorch NN,P1
+CD8 T cells,0,0,0,1995,923,5,310,0,PyTorch NN,P1
+Dendritic cells,0,3,2,0,0,329,0,0,PyTorch NN,P1
+NK cells,0,0,0,6,179,33,1372,0,PyTorch NN,P1
+Platelets,0,3,0,5,0,1,0,130,PyTorch NN,P1
+B cells,1251,2,1,0,0,4,0,0,PyTorch NN,P2
+CD14 Monocytes,0,2532,150,1,0,76,0,10,PyTorch NN,P2
+CD16 Monocytes,0,7,722,0,0,2,0,0,PyTorch NN,P2
+CD4 T cells,0,0,1,5485,179,12,40,0,PyTorch NN,P2
+CD8 T cells,0,0,0,2736,626,6,129,0,PyTorch NN,P2
+Dendritic cells,0,1,0,0,0,275,0,0,PyTorch NN,P2
+NK cells,0,0,0,9,121,21,1459,0,PyTorch NN,P2
+Platelets,0,4,0,10,0,0,1,46,PyTorch NN,P2
+B cells,906,0,4,2,0,0,0,0,PyTorch NN,P3
+CD14 Monocytes,0,3033,221,1,0,61,1,4,PyTorch NN,P3
+CD16 Monocytes,0,10,754,0,0,3,0,0,PyTorch NN,P3
+CD4 T cells,0,0,0,4668,39,13,1,0,PyTorch NN,P3
+CD8 T cells,0,0,0,1179,404,3,37,0,PyTorch NN,P3
+Dendritic cells,0,2,2,0,0,245,0,1,PyTorch NN,P3
+NK cells,0,0,0,8,51,17,2346,1,PyTorch NN,P3
+Platelets,0,0,1,1,1,0,3,52,PyTorch NN,P3
+B cells,1254,0,0,2,0,0,0,1,PyTorch NN,P4
+CD14 Monocytes,0,4511,117,0,0,97,1,4,PyTorch NN,P4
+CD16 Monocytes,0,7,447,0,0,4,0,0,PyTorch NN,P4
+CD4 T cells,0,0,0,5043,42,13,5,0,PyTorch NN,P4
+CD8 T cells,0,0,0,2752,240,2,55,0,PyTorch NN,P4
+Dendritic cells,0,4,1,0,0,328,0,0,PyTorch NN,P4
+NK cells,0,0,0,3,21,16,648,0,PyTorch NN,P4
+Platelets,1,1,0,6,0,0,0,61,PyTorch NN,P4
+B cells,1777,0,0,0,0,0,0,0,PyTorch NN,P5
+CD14 Monocytes,0,6595,364,0,0,164,0,40,PyTorch NN,P5
+CD16 Monocytes,0,6,848,0,0,5,0,0,PyTorch NN,P5
+CD4 T cells,0,1,0,2885,26,6,7,0,PyTorch NN,P5
+CD8 T cells,0,0,0,1889,727,6,982,1,PyTorch NN,P5
+Dendritic cells,0,6,0,1,0,661,0,0,PyTorch NN,P5
+NK cells,0,0,0,6,98,36,2620,0,PyTorch NN,P5
+Platelets,1,9,0,11,0,1,8,757,PyTorch NN,P5
+B cells,3199,0,0,1,1,1,2,0,PyTorch NN,P6
+CD14 Monocytes,0,4984,476,4,2,85,3,17,PyTorch NN,P6
+CD16 Monocytes,0,2,1054,0,0,0,0,0,PyTorch NN,P6
+CD4 T cells,0,1,0,4418,27,11,0,0,PyTorch NN,P6
+CD8 T cells,0,0,0,1198,234,10,61,0,PyTorch NN,P6
+Dendritic cells,0,3,0,0,0,376,0,0,PyTorch NN,P6
+NK cells,0,0,0,29,101,23,3204,0,PyTorch NN,P6
+Platelets,0,4,0,3,0,0,0,369,PyTorch NN,P6
+B cells,3362,2,0,1,0,3,1,0,PyTorch NN,P7
+CD14 Monocytes,0,8059,120,4,1,88,0,15,PyTorch NN,P7
+CD16 Monocytes,0,5,899,0,0,5,0,0,PyTorch NN,P7
+CD4 T cells,0,0,0,4954,301,19,155,0,PyTorch NN,P7
+CD8 T cells,0,0,0,1953,738,18,523,0,PyTorch NN,P7
+Dendritic cells,0,27,0,1,0,875,0,1,PyTorch NN,P7
+NK cells,0,0,0,3,138,20,2142,0,PyTorch NN,P7
+Platelets,0,7,1,9,0,1,3,480,PyTorch NN,P7
+B cells,1003,0,0,0,0,0,1,0,PyTorch NN,P8
+CD14 Monocytes,0,6254,192,5,0,133,3,10,PyTorch NN,P8
+CD16 Monocytes,0,2,748,0,0,5,1,0,PyTorch NN,P8
+CD4 T cells,0,1,0,5719,294,6,129,0,PyTorch NN,P8
+CD8 T cells,0,0,0,2541,1670,11,1504,1,PyTorch NN,P8
+Dendritic cells,1,6,0,0,0,438,0,0,PyTorch NN,P8
+NK cells,0,0,0,3,167,24,3739,0,PyTorch NN,P8
+Platelets,1,6,1,9,1,0,0,284,PyTorch NN,P8

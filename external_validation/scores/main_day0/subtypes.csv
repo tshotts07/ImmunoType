@@ -1,0 +1,13 @@
+model,subtype,our_class,n_cells,recall,most_common_call,B cells,CD14 Monocytes,CD16 Monocytes,CD4 T cells,CD8 T cells,Dendritic cells,NK cells,Platelets
+Logistic Regression,CD8 Naive,CD8 T cells,3267,0.0015304560759106215,CD4 T cells,0,0,0,3261,5,1,0,0
+Logistic Regression,CD4 CTL,CD4 T cells,678,0.017699115044247787,CD8 T cells,0,0,0,12,560,0,106,0
+Logistic Regression,pDC,Dendritic cells,279,0.992831541218638,Dendritic cells,1,0,0,1,0,277,0,0
+Random Forest,CD8 Naive,CD8 T cells,3267,0.0015304560759106215,CD4 T cells,0,0,0,3262,5,0,0,0
+Random Forest,CD4 CTL,CD4 T cells,678,0.04277286135693215,CD8 T cells,0,0,0,29,649,0,0,0
+Random Forest,pDC,Dendritic cells,279,0.7347670250896058,Dendritic cells,34,0,2,38,0,205,0,0
+XGBoost,CD8 Naive,CD8 T cells,3267,0.001224364860728497,CD4 T cells,0,0,0,3263,4,0,0,0
+XGBoost,CD4 CTL,CD4 T cells,678,0.11061946902654868,CD8 T cells,0,0,0,75,598,0,5,0
+XGBoost,pDC,Dendritic cells,279,0.7383512544802867,Dendritic cells,5,0,2,64,0,206,2,0
+PyTorch NN,CD8 Naive,CD8 T cells,3267,0.001224364860728497,CD4 T cells,0,0,0,3263,4,0,0,0
+PyTorch NN,CD4 CTL,CD4 T cells,678,0.24926253687315633,CD8 T cells,0,0,0,169,396,0,113,0
+PyTorch NN,pDC,Dendritic cells,279,0.989247311827957,Dendritic cells,0,0,1,2,0,276,0,0

@@ -1,0 +1,33 @@
+hao_label,B cells,CD14 Monocytes,CD16 Monocytes,CD4 T cells,CD8 T cells,Dendritic cells,NK cells,Platelets,model
+MAIT,0,0,0,71,735,0,2,0,Logistic Regression
+gdT,0,0,0,198,555,0,334,0,Logistic Regression
+dnT,0,0,0,89,23,3,0,0,Logistic Regression
+ILC,0,0,0,28,0,0,0,0,Logistic Regression
+HSPC,5,0,0,97,0,36,0,0,Logistic Regression
+Plasmablast,52,0,0,2,1,51,0,0,Logistic Regression
+Eryth,1,6,0,20,2,0,1,0,Logistic Regression
+Doublet,0,64,143,11,0,0,0,2,Logistic Regression
+MAIT,0,0,0,219,589,0,0,0,Random Forest
+gdT,0,2,0,210,794,0,81,0,Random Forest
+dnT,0,0,0,110,5,0,0,0,Random Forest
+ILC,0,0,0,28,0,0,0,0,Random Forest
+HSPC,2,0,0,136,0,0,0,0,Random Forest
+Plasmablast,3,0,0,101,1,1,0,0,Random Forest
+Eryth,1,4,0,23,2,0,0,0,Random Forest
+Doublet,0,87,121,11,0,1,0,0,Random Forest
+MAIT,0,0,0,305,502,0,1,0,XGBoost
+gdT,0,1,0,229,737,0,120,0,XGBoost
+dnT,0,0,0,112,3,0,0,0,XGBoost
+ILC,0,0,0,28,0,0,0,0,XGBoost
+HSPC,1,0,0,137,0,0,0,0,XGBoost
+Plasmablast,2,1,0,103,0,0,0,0,XGBoost
+Eryth,1,4,0,24,1,0,0,0,XGBoost
+Doublet,0,91,115,12,1,1,0,0,XGBoost
+MAIT,0,0,0,249,558,0,1,0,PyTorch NN
+gdT,0,0,0,282,468,0,337,0,PyTorch NN
+dnT,0,0,0,111,2,2,0,0,PyTorch NN
+ILC,0,0,0,28,0,0,0,0,PyTorch NN
+HSPC,1,0,0,128,0,9,0,0,PyTorch NN
+Plasmablast,10,0,0,5,1,90,0,0,PyTorch NN
+Eryth,1,5,0,19,1,0,1,3,PyTorch NN
+Doublet,0,69,123,9,0,1,0,18,PyTorch NN

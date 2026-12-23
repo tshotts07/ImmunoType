@@ -1,0 +1,65 @@
+true,B cells,CD14 Monocytes,CD16 Monocytes,CD4 T cells,CD8 T cells,Dendritic cells,NK cells,Platelets,version,model
+B cells,68,0,0,0,0,0,0,0,a_all_13692_genes,Logistic Regression
+CD14 Monocytes,0,90,3,0,0,0,0,0,a_all_13692_genes,Logistic Regression
+CD16 Monocytes,0,0,35,0,0,0,0,0,a_all_13692_genes,Logistic Regression
+CD4 T cells,2,0,0,231,2,0,0,0,a_all_13692_genes,Logistic Regression
+CD8 T cells,0,0,0,3,48,0,3,0,a_all_13692_genes,Logistic Regression
+Dendritic cells,0,0,0,0,0,8,1,0,a_all_13692_genes,Logistic Regression
+NK cells,0,0,0,0,0,0,31,0,a_all_13692_genes,Logistic Regression
+Platelets,0,0,0,0,0,0,0,2,a_all_13692_genes,Logistic Regression
+B cells,68,0,0,0,0,0,0,0,a_all_13692_genes,Random Forest
+CD14 Monocytes,0,91,2,0,0,0,0,0,a_all_13692_genes,Random Forest
+CD16 Monocytes,0,2,33,0,0,0,0,0,a_all_13692_genes,Random Forest
+CD4 T cells,2,0,0,228,5,0,0,0,a_all_13692_genes,Random Forest
+CD8 T cells,0,0,0,1,53,0,0,0,a_all_13692_genes,Random Forest
+Dendritic cells,2,2,0,0,0,4,1,0,a_all_13692_genes,Random Forest
+NK cells,0,0,0,0,1,0,30,0,a_all_13692_genes,Random Forest
+Platelets,0,0,1,0,0,0,0,1,a_all_13692_genes,Random Forest
+B cells,68,0,0,0,0,0,0,0,a_all_13692_genes,XGBoost
+CD14 Monocytes,0,92,1,0,0,0,0,0,a_all_13692_genes,XGBoost
+CD16 Monocytes,0,3,32,0,0,0,0,0,a_all_13692_genes,XGBoost
+CD4 T cells,2,0,0,228,4,0,1,0,a_all_13692_genes,XGBoost
+CD8 T cells,0,0,0,1,52,0,1,0,a_all_13692_genes,XGBoost
+Dendritic cells,2,0,0,0,0,6,1,0,a_all_13692_genes,XGBoost
+NK cells,0,0,0,0,2,0,29,0,a_all_13692_genes,XGBoost
+Platelets,0,0,1,0,0,0,0,1,a_all_13692_genes,XGBoost
+B cells,67,0,0,1,0,0,0,0,a_all_13692_genes,PyTorch NN
+CD14 Monocytes,0,91,2,0,0,0,0,0,a_all_13692_genes,PyTorch NN
+CD16 Monocytes,0,1,34,0,0,0,0,0,a_all_13692_genes,PyTorch NN
+CD4 T cells,2,0,0,229,3,0,1,0,a_all_13692_genes,PyTorch NN
+CD8 T cells,0,0,0,8,45,0,1,0,a_all_13692_genes,PyTorch NN
+Dendritic cells,0,1,0,0,0,8,0,0,a_all_13692_genes,PyTorch NN
+NK cells,0,0,0,0,3,1,27,0,a_all_13692_genes,PyTorch NN
+Platelets,0,0,0,0,0,0,0,2,a_all_13692_genes,PyTorch NN
+B cells,68,0,0,0,0,0,0,0,b_matched_13437_genes,Logistic Regression
+CD14 Monocytes,0,91,2,0,0,0,0,0,b_matched_13437_genes,Logistic Regression
+CD16 Monocytes,0,0,35,0,0,0,0,0,b_matched_13437_genes,Logistic Regression
+CD4 T cells,2,0,0,231,2,0,0,0,b_matched_13437_genes,Logistic Regression
+CD8 T cells,0,0,0,3,49,0,2,0,b_matched_13437_genes,Logistic Regression
+Dendritic cells,0,0,0,0,0,8,1,0,b_matched_13437_genes,Logistic Regression
+NK cells,0,0,0,0,0,0,31,0,b_matched_13437_genes,Logistic Regression
+Platelets,0,0,0,0,0,0,0,2,b_matched_13437_genes,Logistic Regression
+B cells,68,0,0,0,0,0,0,0,b_matched_13437_genes,Random Forest
+CD14 Monocytes,0,91,2,0,0,0,0,0,b_matched_13437_genes,Random Forest
+CD16 Monocytes,0,2,33,0,0,0,0,0,b_matched_13437_genes,Random Forest
+CD4 T cells,2,0,0,227,6,0,0,0,b_matched_13437_genes,Random Forest
+CD8 T cells,0,0,0,1,53,0,0,0,b_matched_13437_genes,Random Forest
+Dendritic cells,2,1,0,0,0,5,1,0,b_matched_13437_genes,Random Forest
+NK cells,0,0,0,0,1,0,30,0,b_matched_13437_genes,Random Forest
+Platelets,0,0,1,0,0,0,0,1,b_matched_13437_genes,Random Forest
+B cells,68,0,0,0,0,0,0,0,b_matched_13437_genes,XGBoost
+CD14 Monocytes,0,91,2,0,0,0,0,0,b_matched_13437_genes,XGBoost
+CD16 Monocytes,0,3,32,0,0,0,0,0,b_matched_13437_genes,XGBoost
+CD4 T cells,2,0,0,228,4,0,1,0,b_matched_13437_genes,XGBoost
+CD8 T cells,0,0,0,1,52,0,1,0,b_matched_13437_genes,XGBoost
+Dendritic cells,2,1,0,0,0,5,1,0,b_matched_13437_genes,XGBoost
+NK cells,0,0,0,0,2,0,29,0,b_matched_13437_genes,XGBoost
+Platelets,0,0,1,0,0,0,0,1,b_matched_13437_genes,XGBoost
+B cells,67,0,0,1,0,0,0,0,b_matched_13437_genes,PyTorch NN
+CD14 Monocytes,0,91,2,0,0,0,0,0,b_matched_13437_genes,PyTorch NN
+CD16 Monocytes,0,2,33,0,0,0,0,0,b_matched_13437_genes,PyTorch NN
+CD4 T cells,2,0,0,230,2,0,1,0,b_matched_13437_genes,PyTorch NN
+CD8 T cells,0,0,0,6,47,0,1,0,b_matched_13437_genes,PyTorch NN
+Dendritic cells,0,1,0,0,0,8,0,0,b_matched_13437_genes,PyTorch NN
+NK cells,0,0,0,0,3,1,27,0,b_matched_13437_genes,PyTorch NN
+Platelets,0,0,0,0,0,0,0,2,b_matched_13437_genes,PyTorch NN

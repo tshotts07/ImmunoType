@@ -1,0 +1,5 @@
+model,p1_cd8_naive_most_common_call,p1_supported,p2_day0_macro_f1,p2_pbmc3k_macro_f1,p2_supported
+Logistic Regression,CD4 T cells,True,0.8214372184818283,0.9646,True
+Random Forest,CD4 T cells,True,0.8674580694905405,0.88,True
+XGBoost,CD4 T cells,True,0.8296684532186691,0.897,True
+PyTorch NN,CD4 T cells,True,0.8291557119427448,0.9411,True
