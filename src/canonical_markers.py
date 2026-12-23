@@ -211,8 +211,8 @@ canonical_markers = {
         "source": "CellMarker 3.0",
         "notes": (
             "Human, Blood, Peripheral blood, Normal. "
-            "Starter conventional dendritic-cell panel; verify each marker "
-            "against the exact CellMarker 3.0 results."
+            "Conventional dendritic-cell panel based on CellMarker 3.0; "
+            "markers were not individually verified."
         ),
         "accessed": "2026-08-01",
         "evidence": (
@@ -238,8 +238,8 @@ canonical_markers = {
         "source": "CellMarker 3.0",
         "notes": (
             "Human, Blood, Peripheral blood, Normal. "
-            "Starter plasmacytoid dendritic-cell panel; verify each marker "
-            "against the exact CellMarker 3.0 results."
+            "Plasmacytoid dendritic-cell panel based on CellMarker 3.0; "
+            "markers were not individually verified."
         ),
         "accessed": "2026-08-01",
         "evidence": (
@@ -264,8 +264,8 @@ canonical_markers = {
         "source": "CellMarker 3.0",
         "notes": (
             "Human, Blood, Peripheral blood, Normal. "
-            "Starter platelet panel; verify each marker against the exact "
-            "CellMarker 3.0 results."
+            "Platelet panel based on CellMarker 3.0; markers were not "
+            "individually verified."
         ),
         "accessed": "2026-08-01",
         "evidence": (
@@ -289,7 +289,8 @@ canonical_markers = {
         ],
         "source": "CellMarker 3.0",
         "notes": (
-            "Human, Blood, Normal. Starter megakaryocyte panel. "
+            "Human, Blood, Normal. Megakaryocyte panel based on CellMarker "
+            "3.0; markers were not individually verified. "
             "Platelets and megakaryocytes share many markers, so a broad "
             "Platelet_Megakaryocyte label may be safer in PBMC data."
         ),
@@ -315,9 +316,9 @@ canonical_markers = {
         ],
         "source": "CellMarker 3.0",
         "notes": (
-            "Human, Blood, Normal. Starter hematopoietic stem/progenitor "
-            "cell panel; verify each marker against the exact CellMarker "
-            "3.0 results. This population is unlikely to be abundant in "
+            "Human, Blood, Normal. Hematopoietic stem/progenitor cell panel "
+            "based on CellMarker 3.0; markers were not individually "
+            "verified. This population is unlikely to be abundant in "
             "ordinary PBMC3K data."
         ),
         "accessed": "2026-08-01",
@@ -342,8 +343,8 @@ canonical_markers = {
         ],
         "source": "CellMarker 3.0",
         "notes": (
-            "Human, Blood, Normal. Starter erythroid panel; verify each "
-            "marker against the exact CellMarker 3.0 results. Erythroid "
+            "Human, Blood, Normal. Erythroid panel based on CellMarker 3.0; "
+            "markers were not individually verified. Erythroid "
             "signals in a PBMC preparation may indicate contamination."
         ),
         "accessed": "2026-08-01",

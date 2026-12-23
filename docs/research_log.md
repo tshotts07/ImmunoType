@@ -1497,6 +1497,13 @@ The check in "SHAP Background Check for the Consistent Genes" can now be repeate
 
 Phase 6 is complete: the external validation test is done and the final report is `paper/report.md`.
 
+## Corrections From the Code Review (2026-12-23)
+
+The original text is left as written. No result changes.
+
+- **SHAP baseline (Phase 5, "Random Forest SHAP Attribution", Bug 1).** The baseline without background data was close to 1/6 for each class, not "exactly 1/6". On the eight-class Random Forest, the same calculation gives 0.1246 to 0.1256, not exactly 1/8 (0.125). The fix described there is still right.
+- **Known limit: JCHAIN.** PBMC3K calls this gene by its older name, IGJ, so a marker panel that lists only JCHAIN (Plasma_cells in `src/canonical_markers.py`) can't match it. The marker panels were left as they are, because the final labels don't rest on the score alone.
+
 ## Notes for the Final Paper
 
 The preprocessing methodology should be justified using both:

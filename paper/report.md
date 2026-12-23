@@ -20,7 +20,7 @@ I removed cells with fewer than 300 detected genes or at least 5% mitochondrial 
 
 ### First labels: six cell types
 
-Leiden clustering gave six groups. I compared each group’s top genes with known markers from CellMarker 3.0 and checked unclear cases by eye. Most were clear, but one group scored highest for CD16 monocytes while its marker plot looked more like CD14. I labeled it CD14.
+Leiden clustering gave six groups. I compared each group’s top genes with known markers from CellMarker 3.0 and checked unclear cases by eye. I built these marker lists from CellMarker 3.0 but did not re-check every gene against the database. Most were clear, but one group scored highest for CD16 monocytes while its marker plot looked more like CD14. I labeled it CD14.
 
 ### Corrected labels: eight cell types
 
