@@ -1047,6 +1047,53 @@ The model misclassifies 14 of 527 test cells (513 correct). 11 of the 14 errors 
 
 GridSearchCV chose C=0.0001 (5-fold CV macro F1 0.9597), the smallest value in the grid. The grid was left unchanged: the test scores had already been seen when this was noticed, so extending the grid now would select C with knowledge of the test results.
 
+## Eight-Class Gene Interpretation (2026-12-23)
+
+`06_gene_interpretation.ipynb` was updated for the eight-class models: the SHAP figure grid is sized from the number of classes, hardcoded class counts were removed, and PyTorch NN SHAP was added. The NN is explained with `shap.DeepExplainer` on its 8 logits, using the saved model in eval mode, the scaled training inputs, the same 300-cell stratified training sample as the tree models, and a background of 100 stratified training cells outside that sample. SHAP values plus the expected value reproduce the logits with a maximum error of 2.2e-06 (logits range -9.35 to 11.82).
+
+### Consistent-Gene Rule
+
+For each class, the top 10 genes are taken from four per-class methods: positive Logistic Regression coefficients, and Random Forest, XGBoost and NN SHAP. SHAP genes are ranked by mean absolute SHAP value for that class's output over all 300 sample cells, and a gene's direction is the sign of the correlation between its expression and its SHAP value (+ means higher expression pushes towards the class). A gene is **consistent** only if it is in the top 10 of all four methods and its direction is + in all four. Global Random Forest and XGBoost importance is not per class and is not part of the rule. The SHAP figures rank by signed mean SHAP over each class's own cells, so their rankings can differ from the comparison tables.
+
+### Consistent Genes per Class
+
+| Class (cells in sample) | Consistent genes |
+|---|---|
+| B cells (39) | CD74, CD79A, CD79B, HLA-DQA1, HLA-DRA, MS4A1 |
+| CD14 Monocytes (53) | FCN1, LGALS2, LYZ, S100A8, S100A9 |
+| CD16 Monocytes (20) | FCER1G, FCGR3A |
+| CD4 T cells (134) | none |
+| CD8 T cells (31) | CCL5, CST7, GZMA, GZMK, NKG7 |
+| Dendritic cells (5) | HLA-DQA1 |
+| NK cells (17) | GNLY, GZMB, PRF1 |
+| Platelets (1) | none |
+
+No gene is in all four CD4 T cell lists. The Logistic Regression list is positive by construction (LTB, TPT1, RPL13, IL7R, MAL, ...), while the SHAP lists are dominated by genes whose expression pushes away from CD4 T cells (HLA-DRA, NKG7, CD74, GZMA, CCL5, all -): the SHAP methods identify CD4 T cells mainly by the absence of other lineages' genes.
+
+### Stability
+
+Two variants were tested in a scratch copy, with the rule unchanged:
+
+- Ranking SHAP by each class's own cells instead of all 300: every consistent gene stays except HLA-DRA for B cells; FTL (CD14 Monocytes), LST1 (CD16 Monocytes), FCER1A (Dendritic cells), SPON2 (NK cells) and PF4 (Platelets, 1 cell) appear.
+- Repeating the main method on 300-cell samples drawn with seeds 1 and 2 (42 and 43 cells shared with the main sample; same class counts): every consistent gene stays in both; FTL (CD14 Monocytes, seed 1) and IL32 (CD8 T cells, seed 2) appear. NN additivity errors were 7.9e-06 and 2.7e-06.
+
+### Marker Genes Not in the Feature Set
+
+CD3D, CD8A, CD8B, CD14 and MS4A7 are not among the 2,000 training-selected genes, so no model can use or rank them. They were also absent from the earlier all-cell 2,000, so this is not caused by the switch to training-only gene selection. All five are present in `adata.raw`. CD3D defined the CD8 T cell relabelling, and CD14 names a class, but the classifiers separate these classes using other genes.
+
+### Earlier Six-Class Claims That Change
+
+- **NKG7 for NK cells.** Six-class: NKG7 was the top-ranked NK gene in the coefficients, RF SHAP and XGBoost SHAP. Eight-class: NKG7 is not a consistent NK gene (Logistic Regression rank 9, RF SHAP 2, XGBoost SHAP 1, absent from the NN top 10). It is a consistent CD8 T cell gene (rank 3, 1, 1 and 1). The six-class "NK cells" were about 64% CD8 T cells (271 of 425), which plausibly explains the earlier result. The consistent NK genes are GNLY, GZMB and PRF1.
+- **FTL for monocytes.** Six-class: FTL was the top-ranked CD14 Monocyte gene in all three per-class methods. Eight-class: FTL is not consistent (Logistic Regression rank 9, RF SHAP 1, XGBoost SHAP 4, absent from the NN top 10). It appears only under own-cell ranking and in the seed-1 sample. The consistent CD14 Monocyte genes are FCN1, LGALS2, LYZ, S100A8 and S100A9.
+- **Cytotoxic genes in CD4 T cells.** Six-class: NKG7, CCL5 and GZMK ranked high for CD4 T cells, read as evidence of a cytotoxic or CD8-like subpopulation inside the CD4 T cell cluster. Eight-class: these genes still rank high for CD4 T cells, but with direction - in every SHAP list where they appear (RF: NKG7, CCL5, CST7, GZMA; XGBoost: NKG7, GZMK, GZMA; NN: NKG7, CST7, GZMA, GZMK, CCL5). Higher expression pushes away from CD4 T cells, so their prominence reflects their absence in CD4 T cells. The signed own-cell ranking used for the six-class claim cannot tell these apart, and it still ranks NKG7 in the top 2 for CD4 T cells in the eight-class figures. This also fits the subclustering result: the CD8-enriched group inside the CD4 T cluster was not stable, and most of the identifiable CD8 T cells were inside the NK cluster; some naive CD8 T cells may remain in CD4 T cells.
+- **"Five independent methods."** Already corrected on 2026-11-24 to three per-class methods. There are now four per-class methods (coefficients and three SHAP methods). They are not independent: all four come from models trained on the same cells, features and cluster-derived labels, and the three SHAP methods explain the same 300 cells.
+
+### Limits
+
+- FCGR3A helped define the CD16 Monocyte labels (the relabelling vote used FCGR3A expression), so FCGR3A being a consistent CD16 Monocyte gene is partly circular.
+- The same trained models were used throughout. The stability tests vary the ranking and the explained sample, not the models or the training data.
+- Dendritic cells (5 cells in the sample, 9 in the test set) and Platelets (1 and 2) are descriptive only.
+
 ## Notes for the Final Paper
 
 The preprocessing methodology should be justified using both:
