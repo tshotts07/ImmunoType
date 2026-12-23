@@ -9,7 +9,7 @@ scipy
 scanpy
 anndata
 
-# Leiden clustering backend (sc.tl.leiden with flavor="igraph")
+# Leiden clustering (the notebooks use flavor="igraph"; leidenalg is scanpy's other backend)
 igraph
 leidenalg
 

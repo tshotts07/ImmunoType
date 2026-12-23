@@ -8,7 +8,8 @@
 4. The matched raw counts are written to data/processed/.
 
 Matching rules are in docs/research_log.md, "External Validation: Data Checks,
-Gene Matching and Control (2026-12-23)".
+Gene Matching and Control (2026-12-23)". One more step, HGNC current symbols, is
+described in "Corrections From the Final Audit (2026-12-23)".
 """
 
 import gzip

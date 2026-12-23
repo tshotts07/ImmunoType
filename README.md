@@ -161,8 +161,8 @@ Notes:
   `HAO_DATA_DIR` to use another folder), the matched dataset to
   `data/processed/`, and results to `results/hao2021/`. None of these are
   in git.
-- **Running step 4 again:** the last three scripts stop if their outputs
-  already exist, so move those away first.
+- **Running step 4 again:** the build, validation and error-analysis scripts
+  stop if their outputs already exist, so move those away first.
 - **Gene names:** the HGNC file can change at its source. If it has, the
   download script skips it and the tracked alias table in
   `external_validation/` is used.

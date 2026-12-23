@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Rebuild every ImmunoType result from a fresh clone:
+# Rebuild the PBMC3K results from a fresh clone:
 #   1. download the raw PBMC3K data (checksum-verified)
 #   2. execute the pipeline notebooks in order, in place, each in a fresh kernel
 #
