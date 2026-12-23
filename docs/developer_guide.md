@@ -288,7 +288,6 @@ ImmunoType/
 │
 ├── docs/
 │   ├── developer_guide.md
-│   ├── meeting_notes.md
 │   └── research_log.md
 │
 ├── external_validation/
@@ -442,5 +441,4 @@ Research decisions, experiment results, and project planning belong in:
 
 ```
 docs/research_log.md
-docs/meeting_notes.md
 ```
