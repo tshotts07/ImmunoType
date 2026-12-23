@@ -71,8 +71,7 @@ all dated 2026-12-23, have short names:
 
 ## Current Status
 
-**Phases 0–5 are complete. In Phase 6, the external validation test is
-complete and the final report is in progress.** The report is in
+**All phases (0–6) are complete.** The final report is in
 [`paper/report.md`](paper/report.md).
 
 ## Phase Roadmap
@@ -85,7 +84,7 @@ complete and the final report is in progress.** The report is in
 | 3 | Cell-Type Annotation | Complete | Leiden clustering, DE genes, CellMarker 3.0 reference comparison, scoring, validation, and final labels. |
 | 4 | Supervised Machine Learning | Complete | Compare Logistic Regression, Random Forest, XGBoost, and PyTorch on a common PBMC3K feature space. |
 | 5 | Gene-Level Interpretation | Complete | Interpret coefficients/feature importance and use SHAP to identify biologically meaningful predictive genes. |
-| 6 | External Validation and Final Synthesis | In progress | Test on independently annotated PBMC data (complete) and write the final report (in progress). |
+| 6 | External Validation and Final Synthesis | Complete | Test on independently annotated PBMC data and write the final report. |
 
 ## Pipeline Notebooks
 
@@ -706,8 +705,10 @@ The project aims to record:
 
 ## Current Next Step
 
-The external validation test is done (Log Hao Results). What remains is
-a final read of [`paper/report.md`](paper/report.md) to close Phase 6. PyTorch NN SHAP attribution is now done (nb06 c12 [13] to c14
+All planned phases are done, and the final report is
+[`paper/report.md`](paper/report.md). The next step it suggests is to
+rebuild the CD8 T cell class, add genes such as CD8A and CD8B, retrain,
+and test on a second outside dataset. PyTorch NN SHAP attribution is now done (nb06 c12 [13] to c14
 [15]). Splitting the NK cells cluster showed that most of it was CD8 T
 cells (271 of 425, nb03 c71 [71]). NKG7, CCL5, and GZMK still rank high
 for CD4 T cells, but higher expression pushes predictions away from that

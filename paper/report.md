@@ -1,10 +1,12 @@
 # ImmunoType: classifying blood immune cells from single-cell RNA data
 
+Tommy Shotts · December 2026
+
 ## Summary
 
 Can machine learning identify immune cell types from gene activity alone, and which genes does it rely on? I trained four models on a small public blood dataset from one donor, then tested them on eight people they had never seen.
 
-On held-out cells from the original donor, the best model agreed with my own cluster labels 97.3% of the time. On 50,832 cells from the new donors, the four models scored 83.0% to 85.6%, and their ranking by macro F1 reversed.
+On held-out cells from the original donor, the best model agreed with my own cluster labels 97.3% of the time. On 50,832 cells from the new donors, that same model fell to 83.0% accuracy, the lowest of the four. The best reached 85.6%, and the ranking by macro F1 reversed.
 
 Most cell types carried over well. CD8 T cells did not: every model missed at least 60% of them. My best explanation is that my CD8 class was too narrow. It was built from cell-killing T cells, so the models learned that pattern and not CD8 T cells in general.
 
@@ -182,3 +184,8 @@ The code, tests, saved results and a dated research log are on [GitHub](https://
 
 - **PBMC3K:** 10x Genomics, [3k PBMCs from a Healthy Donor](https://www.10xgenomics.com/datasets/3-k-pbm-cs-from-a-healthy-donor-1-standard-1-1-0), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 - **Hao dataset:** Hao Y, Hao S, Andersen-Nissen E, et al. [Integrated analysis of multimodal single-cell data](https://doi.org/10.1016/j.cell.2021.04.048). *Cell* 184(13), 3573–3587.e29 (2021). Data: [GSE164378](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE164378).
+- **Scanpy:** Wolf FA, Angerer P, Theis FJ. [SCANPY: large-scale single-cell gene expression data analysis](https://doi.org/10.1186/s13059-017-1382-0). *Genome Biology* 19, 15 (2018).
+- **Leiden:** Traag VA, Waltman L, van Eck NJ. [From Louvain to Leiden: guaranteeing well-connected communities](https://doi.org/10.1038/s41598-019-41695-z). *Scientific Reports* 9, 5233 (2019).
+- **CellMarker 3.0:** Hu C, Li T, Zhu M, et al. [CellMarker 3.0: an updated resource of manually curated and computationally predicted cell markers in human/mouse and interactive web tools for single-cell and spatial transcriptomics analysis](https://doi.org/10.1093/nar/gkag1040). *Nucleic Acids Research*, gkag1040 (2026).
+- **SHAP:** Lundberg SM, Lee SI. [A Unified Approach to Interpreting Model Predictions](https://proceedings.neurips.cc/paper/2017/hash/8a20a8621978632d76c43dfd28b67767-Abstract.html). *Advances in Neural Information Processing Systems* 30 (2017).
+- **XGBoost:** Chen T, Guestrin C. [XGBoost: A Scalable Tree Boosting System](https://doi.org/10.1145/2939672.2939785). *Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining*, 785–794 (2016).

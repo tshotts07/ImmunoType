@@ -1493,6 +1493,10 @@ Recorded on 2026-12-23, not at the time of the decision. The Phase 1 decision wa
 
 The check in "SHAP Background Check for the Consistent Genes" can now be repeated with `scripts/check_shap_background.py`, so that entry's note that the script is not in the repo no longer applies. The repo version gave the same result: HLA-DQA1 for B cells dropped out in 2 of 15 runs (ranks 11 and 13), and every other consistent gene stayed in the top 10. It prints the result and writes no files.
 
+## Phase 6 Closed (2026-12-23)
+
+Phase 6 is complete: the external validation test is done and the final report is `paper/report.md`.
+
 ## Notes for the Final Paper
 
 The preprocessing methodology should be justified using both:
