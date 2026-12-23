@@ -1264,6 +1264,143 @@ The 527 PBMC3K test cells are run from raw counts through the same external pipe
 - **(a) With all 13,692 genes.** This must reproduce the nb05 accuracy, macro F1 and weighted F1 of all four models. If it does not, work stops before any Hao prediction.
 - **(b) With only the 13,437 matched genes,** and the 23 missing model genes filled with the training mean. There is no pass/fail criterion. The difference from (a) shows how much gene matching alone changes the scores.
 
+## External Validation Results: Hao 2021 PBMC (2026-12-23)
+
+The four saved eight-class models were run on Hao 2021 following the plan and control logged above. No model was retrained, tuned or changed. Script: `run_hao_external_validation.py`, SHA-256 `2ce25f7ff7e2e204a5c5f6a16957749dde838d31863b7c700361a330ebd3d36c`. A separate calculation from the per-cell predictions and Hao metadata matched all 3,564 saved day 0 scores and counts exactly.
+
+LR = Logistic Regression, RF = Random Forest, XGB = XGBoost, NN = PyTorch NN.
+
+### Control (527 PBMC3K test cells)
+
+| Model | (a) Accuracy | (a) Macro F1 | (b) Accuracy | (b) Macro F1 | Calls changed |
+|---|---:|---:|---:|---:|---:|
+| LR | 0.9734 | 0.9646 | 0.9772 | 0.9700 | 2 |
+| RF | 0.9639 | 0.8800 | 0.9639 | 0.8917 | 2 |
+| XGB | 0.9639 | 0.8970 | 0.9602 | 0.8833 | 2 |
+| NN | 0.9545 | 0.9411 | 0.9583 | 0.9431 | 4 |
+
+Control (a) reproduced nb05 exactly. In (b), gene matching and filling changed 2 to 4 of 527 calls per model.
+
+### Main Test: Day 0 (50,832 cells)
+
+| | LR | RF | XGB | NN |
+|---|---:|---:|---:|---:|
+| Accuracy | 0.8299 | 0.8558 | 0.8474 | 0.8365 |
+| Macro F1 | 0.8214 | 0.8675 | 0.8297 | 0.8292 |
+| F1: B cells | 0.9980 | 0.9928 | 0.9917 | 0.9983 |
+| F1: CD14 Monocytes | 0.9515 | 0.9881 | 0.9860 | 0.9691 |
+| F1: CD16 Monocytes | 0.7856 | 0.9448 | 0.9444 | 0.8605 |
+| F1: CD4 T cells | 0.8048 | 0.8067 | 0.7972 | 0.8022 |
+| F1: CD8 T cells | 0.3806 | 0.4874 | 0.4685 | 0.3447 |
+| F1: Dendritic cells | 0.8409 | 0.9036 | 0.8693 | 0.8616 |
+| F1: NK cells | 0.8737 | 0.8729 | 0.8662 | 0.8693 |
+| F1: Platelets | 0.9363 | 0.9433 | 0.7141 | 0.9276 |
+
+CD8 T cells were the weakest class for every model, with recall of 0.2602 (LR), 0.3965 (RF), 0.3696 (XGB) and 0.2288 (NN).
+
+**The model ranking changed.** By macro F1, the PBMC3K order was LR, NN, XGB, RF. On day 0 it is RF, XGB, NN, LR, the reverse. XGB and NN differ by only 0.0005. LR, the best model on PBMC3K, is last here on both accuracy and macro F1.
+
+Logistic Regression confusion matrix:
+
+| True \ Predicted | B | CD14 Mono | CD16 Mono | CD4 T | CD8 T | Dendritic | NK | Platelets |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| B cells | 4,031 | 2 | 2 | 1 | 0 | 2 | 6 | 0 |
+| CD14 Monocytes | 0 | 15,122 | 1,111 | 2 | 0 | 391 | 0 | 5 |
+| CD16 Monocytes | 0 | 5 | 2,069 | 0 | 0 | 10 | 1 | 0 |
+| CD4 T cells | 0 | 0 | 0 | 11,494 | 707 | 28 | 106 | 0 |
+| CD8 T cells | 0 | 0 | 0 | 4,690 | 2,113 | 6 | 1,313 | 0 |
+| Dendritic cells | 1 | 5 | 0 | 1 | 0 | 1,218 | 0 | 0 |
+| NK cells | 0 | 0 | 0 | 11 | 159 | 14 | 5,610 | 0 |
+| Platelets | 2 | 19 | 0 | 29 | 2 | 3 | 12 | 529 |
+
+### Per Donor (macro F1, day 0)
+
+| Donor | LR | RF | XGB | NN |
+|---|---:|---:|---:|---:|
+| P1 | 0.8121 | 0.8520 | 0.8413 | 0.8071 |
+| P2 | 0.8001 | 0.8389 | 0.8282 | 0.7965 |
+| P3 | 0.8577 | 0.8898 | 0.8728 | 0.8557 |
+| P4 | 0.8101 | 0.8462 | 0.8250 | 0.8120 |
+| P5 | 0.7896 | 0.8664 | 0.8032 | 0.8123 |
+| P6 | 0.8137 | 0.8496 | 0.8094 | 0.8274 |
+| P7 | 0.8428 | 0.8499 | 0.8107 | 0.8405 |
+| P8 | 0.8236 | 0.8873 | 0.8323 | 0.8379 |
+
+RF was highest for all eight donors.
+
+### Subtypes (day 0)
+
+| Subtype (our class) | Cells | LR recall | RF recall | XGB recall | NN recall | Most common call |
+|---|---:|---:|---:|---:|---:|---|
+| CD8 Naive (CD8 T cells) | 3,267 | 0.0015 | 0.0015 | 0.0012 | 0.0012 | CD4 T cells, all models |
+| CD4 CTL (CD4 T cells) | 678 | 0.0177 | 0.0428 | 0.1106 | 0.2493 | CD8 T cells, all models |
+| pDC (Dendritic cells) | 279 | 0.9928 | 0.7348 | 0.7384 | 0.9892 | Dendritic cells, all models |
+
+### Unscored Labels (day 0, most common call and its share)
+
+| Label | Cells | LR | RF | XGB | NN |
+|---|---:|---|---|---|---|
+| gdT | 1,087 | CD8 T 51% | CD8 T 73% | CD8 T 68% | CD8 T 43% |
+| MAIT | 808 | CD8 T 91% | CD8 T 73% | CD8 T 62% | CD8 T 69% |
+| Doublet | 220 | CD16 Mono 65% | CD16 Mono 55% | CD16 Mono 52% | CD16 Mono 56% |
+| HSPC | 138 | CD4 T 70% | CD4 T 99% | CD4 T 99% | CD4 T 93% |
+| dnT | 115 | CD4 T 77% | CD4 T 96% | CD4 T 97% | CD4 T 97% |
+| Plasmablast | 106 | B 49% | CD4 T 95% | CD4 T 97% | Dendritic 85% |
+| Eryth | 30 | CD4 T 67% | CD4 T 77% | CD4 T 80% | CD4 T 63% |
+| ILC | 28 | CD4 T 100% | CD4 T 100% | CD4 T 100% | CD4 T 100% |
+
+### Secondary Analyses
+
+| Model | All time points: accuracy | All time points: macro F1 | Rescaled day 0: accuracy | Rescaled day 0: macro F1 |
+|---|---:|---:|---:|---:|
+| LR | 0.8211 | 0.8160 | 0.8375 | 0.8314 |
+| RF | 0.8518 | 0.8696 | 0.8306 | 0.8264 |
+| XGB | 0.8406 | 0.8264 | 0.8268 | 0.7738 |
+| NN | 0.8312 | 0.8303 | 0.8370 | 0.8397 |
+
+All time points (153,460 cells) includes day 0. Compared with the main test, rescaling raised macro F1 for LR and NN and lowered it for RF and XGB. It does not replace the main result.
+
+### Logged Predictions
+
+1. **CD8 Naive cells mostly called CD4 T cells: supported for all four models** (3,261 to 3,263 of 3,267 cells).
+2. **Macro F1 lower than on PBMC3K: supported for all four models.** The drops were 0.143 (LR), 0.013 (RF), 0.067 (XGB) and 0.112 (NN). RF's small macro F1 drop is partly because its PBMC3K score was held down by low recall on 9 Dendritic cells and 2 Platelets. Its accuracy fell from 0.9639 to 0.8558.
+3. **Platelets may score poorly (descriptive only).** F1 was 0.936 (LR), 0.943 (RF), 0.714 (XGB) and 0.928 (NN). XGB found 55.5% of Platelets; the others found 89% to 93%.
+
+### Error Breakdown (not in the plan, calculated after seeing results)
+
+| Day 0 | LR | RF | XGB | NN |
+|---|---:|---:|---:|---:|
+| All errors | 8,646 | 7,330 | 7,757 | 8,310 |
+| Errors among CD4 T, CD8 T and NK | 6,986 (80.8%) | 6,785 (92.6%) | 6,907 (89.0%) | 7,183 (86.4%) |
+| CD8 T recall, all 8,122 cells | 0.2602 | 0.3965 | 0.3696 | 0.2288 |
+| CD8 T recall without CD8 Naive, 4,855 cells | 0.4342 | 0.6622 | 0.6175 | 0.3819 |
+
+An error counts as "among" the three classes if both the true and the predicted class are one of them.
+
+CD8 Naive does not explain all the missed CD8 T cells. Recall for CD8 TCM (910 cells) was also very low, 0.005 to 0.022. For CD8 TEM (3,928 cells) it was 0.469 to 0.813.
+
+### Exploratory, chosen after seeing results
+
+CD4 T cells and CD8 T cells merged into one "T cells" class, in both the labels and the existing calls. The models were not changed. Macro F1 is over seven classes, so it is not directly comparable with the eight-class values.
+
+| Model | Day 0 accuracy | Day 0 macro F1 | T cell F1 |
+|---|---:|---:|---:|
+| LR | 0.9361 | 0.9063 | 0.9582 |
+| RF | 0.9630 | 0.9445 | 0.9657 |
+| XGB | 0.9552 | 0.9041 | 0.9573 |
+| NN | 0.9466 | 0.9207 | 0.9589 |
+
+This merge was chosen because the results showed CD4/CD8 confusion, so it describes the errors and is not a validation result.
+
+### Limits
+
+- Our CD8 T cell class came from cytotoxic, CD3D-high cells in the NK cluster. It does not represent naive or many memory CD8 T cells, and some naive CD8 T cells probably remain in our CD4 T cell class.
+- CD8A and CD8B are not among the 2,000 model genes, so no model can use them.
+- Hao's labels were made partly from RNA, so they are not fully independent of gene expression.
+- GPX1 and 22 other model genes were filled with the training mean. Their effect on the Hao scores was not measured.
+- Donor and batch are confounded: P1 to P4 are Batch 1 and P5 to P8 are Batch 2.
+- This is one external dataset with eight donors, so the new model ranking may not hold elsewhere.
+
 ## Notes for the Final Paper
 
 The preprocessing methodology should be justified using both:
